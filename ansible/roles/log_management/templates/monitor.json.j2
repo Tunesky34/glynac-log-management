@@ -1,0 +1,7 @@
+{
+  "log_files": {{ log_files | to_json }},
+  "include_rotated": {{ include_rotated | to_json }},
+  "state_file": "{{ log_growth_state_file }}",
+  "metrics_file": "{{ log_growth_metrics_file }}",
+  "monitor_log": "{{ log_growth_monitor_log }}"
+}

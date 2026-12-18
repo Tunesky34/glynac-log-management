@@ -1,0 +1,18 @@
+[Unit]
+Description=Log Growth Monitoring Service
+After=local-fs.target
+
+[Service]
+Type=oneshot
+User=root
+Group=root
+ExecStart=/usr/bin/python3 {{ log_management_script }} --config {{ log_management_config }}
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=full
+
+ReadWritePaths={{ log_growth_state_dir }}
+ReadWritePaths={{ log_growth_metrics_dir }}
+ReadWritePaths={{ log_growth_log_dir }}

@@ -1,0 +1,62 @@
+---
+- name: Create monitoring directories
+  ansible.builtin.file:
+    path: "{{ item.path }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "{{ item.mode }}"
+  loop:
+    - { path: "{{ log_management_install_dir }}/scripts", mode: "0755" }
+    - { path: "{{ log_management_config_dir }}", mode: "0750" }
+    - { path: "{{ log_growth_state_dir }}", mode: "0750" }
+    - { path: "{{ log_growth_metrics_dir }}", mode: "0755" }
+    - { path: "{{ log_growth_log_dir }}", mode: "0750" }
+
+- name: Install monitoring script
+  ansible.builtin.copy:
+    src: "{{ role_path }}/../../../scripts/monitor-log-growth.py"
+    dest: "{{ log_management_script }}"
+    remote_src: false
+    owner: root
+    group: root
+    mode: "0755"
+  notify: Restart log growth monitor timer
+
+- name: Deploy monitoring configuration
+  ansible.builtin.template:
+    src: monitor.json.j2
+    dest: "{{ log_management_config }}"
+    owner: root
+    group: root
+    mode: "0640"
+  notify: Restart log growth monitor timer
+
+- name: Deploy monitoring service
+  ansible.builtin.template:
+    src: log-growth-monitor.service.j2
+    dest: /etc/systemd/system/log-growth-monitor.service
+    owner: root
+    group: root
+    mode: "0644"
+  notify:
+    - Reload systemd
+    - Restart log growth monitor timer
+
+- name: Deploy monitoring timer
+  ansible.builtin.template:
+    src: log-growth-monitor.timer.j2
+    dest: /etc/systemd/system/log-growth-monitor.timer
+    owner: root
+    group: root
+    mode: "0644"
+  notify:
+    - Reload systemd
+    - Restart log growth monitor timer
+
+- name: Enable and start monitoring timer
+  ansible.builtin.systemd:
+    name: log-growth-monitor.timer
+    enabled: true
+    state: started
+    daemon_reload: true

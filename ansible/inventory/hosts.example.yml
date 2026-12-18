@@ -1,0 +1,20 @@
+---
+all:
+  children:
+    gateway:
+      hosts:
+        gateway-01:
+          ansible_host: REPLACE_WITH_GATEWAY_IP
+          ansible_user: ubuntu
+
+    worker:
+      hosts:
+        worker-01:
+          ansible_host: REPLACE_WITH_WORKER_IP
+          ansible_user: ubuntu
+
+    database:
+      hosts:
+        database-01:
+          ansible_host: REPLACE_WITH_DATABASE_IP
+          ansible_user: ubuntu

@@ -1,0 +1,9 @@
+{
+  "log_files": [
+    "/var/log/myapp/flood-test.log"
+  ],
+  "include_rotated": true,
+  "state_file": "/var/lib/log-growth-monitor/state.json",
+  "metrics_file": "/var/lib/prometheus/node-exporter/log_growth.prom",
+  "monitor_log": "/var/log/log-growth-monitor/monitor.log"
+}

@@ -1,0 +1,60 @@
+---
+# Main feature switches
+log_management_enabled: true
+logrotate_enabled: true
+journald_enabled: false
+docker_logging_enabled: false
+log_growth_monitor_enabled: true
+prometheus_rules_enabled: false
+
+# Packages
+log_management_packages:
+  - logrotate
+  - python3
+
+# Only this log is monitored and rotated in the current lab.
+log_files:
+  - /var/log/myapp/flood-test.log
+
+include_rotated: true
+
+# Log rotation
+logrotate_frequency: daily
+logrotate_retention: 7
+logrotate_max_size: 80M
+logrotate_create_mode: "0640"
+logrotate_create_owner: root
+logrotate_create_group: adm
+
+# Runtime paths
+log_management_install_dir: /opt/glynac-log-management
+log_management_script: /opt/glynac-log-management/scripts/monitor-log-growth.py
+log_management_config_dir: /etc/log-growth-monitor
+log_management_config: /etc/log-growth-monitor/monitor.json
+log_management_logrotate_config: /etc/log-growth-monitor/logrotate.conf
+
+log_growth_state_dir: /var/lib/log-growth-monitor
+log_growth_state_file: /var/lib/log-growth-monitor/state.json
+log_growth_metrics_dir: /var/lib/prometheus/node-exporter
+log_growth_metrics_file: /var/lib/prometheus/node-exporter/log_growth.prom
+log_growth_log_dir: /var/log/log-growth-monitor
+log_growth_monitor_log: /var/log/log-growth-monitor/monitor.log
+
+# Monitoring service
+log_growth_service_name: log-growth-monitor
+log_growth_timer_name: log-growth-monitor.timer
+
+# Alert thresholds
+log_growth_threshold_bytes: 1073741824
+log_growth_stale_seconds: 180
+
+# Optional journald settings
+journald_system_max_use: 500M
+journald_system_keep_free: 1G
+
+# Optional Docker settings
+docker_log_max_size: 50m
+docker_log_max_file: "5"
+
+# Preserve existing application log directory permissions by default.
+log_management_manage_log_directory: false

@@ -1,0 +1,20 @@
+[Unit]
+Description=Rotate the Glynac log growth test log
+Documentation=file:///opt/glynac-log-management/docs/log-growth-monitoring.md
+After=local-fs.target
+RequiresMountsFor=/var/log/myapp
+
+[Service]
+Type=oneshot
+User=root
+Group=root
+
+ExecStart=/usr/sbin/logrotate --state /var/lib/log-growth-monitor/logrotate.status /etc/log-growth-monitor/logrotate.conf
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=full
+
+ReadWritePaths=/var/log/myapp
+ReadWritePaths=/var/lib/log-growth-monitor

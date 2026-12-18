@@ -1,0 +1,39 @@
+---
+- name: Stop when log management is disabled
+  ansible.builtin.debug:
+    msg: "Log management role is disabled."
+  when: not log_management_enabled
+
+- name: Install required packages
+  ansible.builtin.import_tasks: install.yml
+  when: log_management_enabled
+
+- name: Configure log rotation
+  ansible.builtin.import_tasks: logrotate.yml
+  when:
+    - log_management_enabled
+    - logrotate_enabled
+
+- name: Configure growth monitoring
+  ansible.builtin.import_tasks: monitoring.yml
+  when:
+    - log_management_enabled
+    - log_growth_monitor_enabled
+
+- name: Configure journald
+  ansible.builtin.import_tasks: journald.yml
+  when:
+    - log_management_enabled
+    - journald_enabled
+
+- name: Configure Docker logging
+  ansible.builtin.import_tasks: docker.yml
+  when:
+    - log_management_enabled
+    - docker_logging_enabled
+
+- name: Configure Prometheus alert rules
+  ansible.builtin.import_tasks: prometheus.yml
+  when:
+    - log_management_enabled
+    - prometheus_rules_enabled

@@ -1,0 +1,54 @@
+---
+- name: Create log management configuration directory
+  ansible.builtin.file:
+    path: "{{ log_management_config_dir }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0750"
+
+- name: Create monitored log directory
+  ansible.builtin.file:
+    path: /var/log/myapp
+    state: directory
+    owner: root
+    group: adm
+    mode: "0750"
+  when: log_management_manage_log_directory
+- name: Deploy logrotate policy
+  ansible.builtin.template:
+    src: myapp-logrotate.conf.j2
+    dest: "{{ log_management_logrotate_config }}"
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Validate logrotate configuration
+
+- name: Deploy logrotate systemd service
+  ansible.builtin.template:
+    src: logrotate-myapp.service.j2
+    dest: /etc/systemd/system/logrotate-myapp.service
+    owner: root
+    group: root
+    mode: "0644"
+  notify:
+    - Reload systemd
+    - Restart logrotate timer
+
+- name: Deploy logrotate systemd timer
+  ansible.builtin.template:
+    src: logrotate-myapp.timer.j2
+    dest: /etc/systemd/system/logrotate-myapp.timer
+    owner: root
+    group: root
+    mode: "0644"
+  notify:
+    - Reload systemd
+    - Restart logrotate timer
+
+- name: Enable and start logrotate timer
+  ansible.builtin.systemd:
+    name: logrotate-myapp.timer
+    enabled: true
+    state: started
+    daemon_reload: true

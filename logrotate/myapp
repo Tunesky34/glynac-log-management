@@ -1,0 +1,10 @@
+/var/log/myapp/flood-test.log {
+    daily
+    maxsize 100M
+    rotate 7
+    compress
+    delaycompress
+    missingok
+    notifempty
+    create 0640 root adm
+}

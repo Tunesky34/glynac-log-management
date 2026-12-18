@@ -1,0 +1,14 @@
+global: {}
+
+route:
+  receiver: log-growth-default
+  group_by:
+    - alertname
+    - server
+    - file
+  group_wait: 10s
+  group_interval: 5m
+  repeat_interval: 4h
+
+receivers:
+  - name: log-growth-default

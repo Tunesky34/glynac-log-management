@@ -1,0 +1,30 @@
+---
+- name: Check Docker daemon configuration exists
+  ansible.builtin.stat:
+    path: /etc/docker/daemon.json
+  register: docker_daemon_config
+
+- name: Stop if Docker configuration needs a safe merge
+  ansible.builtin.fail:
+    msg: >-
+      Docker logging automation requires a reviewed merge strategy.
+      The existing daemon.json must not be overwritten.
+  when: docker_daemon_config.stat.exists
+
+- name: Create Docker configuration directory
+  ansible.builtin.file:
+    path: /etc/docker
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Deploy Docker logging defaults
+  ansible.builtin.template:
+    src: daemon.json.j2
+    dest: /etc/docker/daemon.json
+    owner: root
+    group: root
+    mode: "0644"
+    validate: "python3 -m json.tool %s"
+  notify: Restart Docker

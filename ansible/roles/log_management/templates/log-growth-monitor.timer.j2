@@ -1,0 +1,11 @@
+[Unit]
+Description=Run log growth monitoring every minute
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=1min
+AccuracySec=15s
+Unit=log-growth-monitor.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,10 @@
+{{ log_files[0] }} {
+    {{ logrotate_frequency }}
+    maxsize {{ logrotate_max_size }}
+    rotate {{ logrotate_retention }}
+    compress
+    delaycompress
+    missingok
+    notifempty
+    create {{ logrotate_create_mode }} {{ logrotate_create_owner }} {{ logrotate_create_group }}
+}

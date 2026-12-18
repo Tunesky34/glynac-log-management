@@ -1,0 +1,21 @@
+
+[Unit]
+Description=Log Growth Monitoring Service
+Documentation=file:///opt/glynac-log-management/docs/log-growth-monitoring.md
+After=local-fs.target
+
+[Service]
+Type=oneshot
+User=root
+Group=root
+
+ExecStart=/usr/bin/python3 /opt/glynac-log-management/scripts/monitor-log-growth.py
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=full
+
+ReadWritePaths=/var/lib/log-growth-monitor
+ReadWritePaths=/var/lib/prometheus/node-exporter
+ReadWritePaths=/var/log/log-growth-monitor

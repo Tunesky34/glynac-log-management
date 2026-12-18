@@ -1,0 +1,36 @@
+---
+- name: Validate logrotate configuration
+  ansible.builtin.command:
+    cmd: logrotate --debug {{ log_management_logrotate_config }}
+  changed_when: false
+
+- name: Reload systemd
+  ansible.builtin.systemd:
+    daemon_reload: true
+
+- name: Restart log growth monitor timer
+  ansible.builtin.systemd:
+    name: log-growth-monitor.timer
+    state: restarted
+    enabled: true
+
+- name: Restart systemd-journald
+  ansible.builtin.service:
+    name: systemd-journald
+    state: restarted
+
+- name: Restart Docker
+  ansible.builtin.service:
+    name: docker
+    state: restarted
+
+- name: Restart logrotate timer
+  ansible.builtin.systemd:
+    name: logrotate-myapp.timer
+    state: restarted
+    enabled: true
+
+- name: Reload Prometheus
+  ansible.builtin.service:
+    name: prometheus
+    state: reloaded

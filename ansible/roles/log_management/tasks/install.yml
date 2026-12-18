@@ -1,0 +1,5 @@
+---
+- name: Install log management dependencies
+  ansible.builtin.package:
+    name: "{{ log_management_packages }}"
+    state: present

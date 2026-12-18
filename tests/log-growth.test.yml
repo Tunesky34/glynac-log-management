@@ -1,0 +1,24 @@
+
+rule_files:
+  - ../monitoring/rules/log-growth.yml
+
+evaluation_interval: 1m
+
+tests:
+  - name: production log growth alert fires above 1 GiB in 24 hours
+    interval: 1h
+    input_series:
+      - series: 'log_file_growth_bytes_total{server="lab-host",file="/var/log/myapp/flood-test.log"}'
+        values: '0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1100000000'
+
+    alert_rule_test:
+      - eval_time: 24h2m
+        alertname: LogGrowingTooFast
+        exp_alerts:
+          - exp_labels:
+              server: lab-host
+              file: /var/log/myapp/flood-test.log
+              severity: warning
+            exp_annotations:
+              summary: "Log file is growing too quickly on lab-host"
+              description: "Log file /var/log/myapp/flood-test.log on lab-host has grown by more than 1 GiB in the last 24 hours."

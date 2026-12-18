@@ -1,0 +1,24 @@
+---
+- name: Check whether promtool is installed
+  ansible.builtin.command:
+    cmd: promtool --version
+  register: promtool_version
+  changed_when: false
+
+- name: Create Prometheus rules directory
+  ansible.builtin.file:
+    path: /etc/prometheus/rules
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Deploy log growth alert rules
+  ansible.builtin.copy:
+    src: "{{ role_path }}/../../../monitoring/rules/log-growth.yml"
+    dest: /etc/prometheus/rules/log-growth.yml
+    owner: root
+    group: root
+    mode: "0644"
+    validate: "promtool check rules %s"
+  notify: Reload Prometheus

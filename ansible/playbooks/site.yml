@@ -1,0 +1,8 @@
+---
+- name: Deploy log management
+  hosts: all
+  become: true
+  gather_facts: true
+
+  roles:
+    - log_management

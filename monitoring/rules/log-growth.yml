@@ -1,0 +1,55 @@
+
+groups:
+  - name: log-growth-alerts
+    rules:
+
+      # Production acceptance rule:
+      # More than 1 GiB of growth during a 24-hour window.
+      - alert: LogGrowingTooFast
+        expr: increase(log_file_growth_bytes_total[24h]) > 1073741824
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Log file is growing too quickly on {{ $labels.server }}"
+          description: >-
+            Log file {{ $labels.file }} on {{ $labels.server }}
+            has grown by more than 1 GiB in the last 24 hours.
+
+      # Detect a monitor that has stopped reporting.
+      - alert: LogGrowthMonitorStale
+        expr: time() - log_growth_monitor_last_success_timestamp_seconds > 180
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Log growth monitor is stale on {{ $labels.server }}"
+          description: >-
+            The monitoring script has not successfully updated metrics
+            for more than 3 minutes. Check the monitoring service and timer.
+
+      # Detect the complete absence of the success metric.
+      - alert: LogGrowthMonitorMissing
+        expr: absent(log_growth_monitor_last_success_timestamp_seconds)
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Log growth monitoring metrics are missing"
+          description: >-
+            Prometheus cannot find the log growth monitor success metric.
+            Check Node Exporter, the textfile collector and the monitoring script.
+
+      # Lab-only short-window test:
+      # This is separate from the production acceptance threshold.
+      - alert: LogGrowthTestAlert
+        expr: increase(log_file_growth_bytes_total[5m]) > 20971520
+        for: 0m
+        labels:
+          severity: info
+        annotations:
+          summary: "Lab log growth test threshold exceeded"
+          description: >-
+            The monitored log file {{ $labels.file }} on {{ $labels.server }}
+            grew by more than 20 MiB during the last 5 minutes.
+

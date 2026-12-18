@@ -1,0 +1,11 @@
+[Unit]
+Description=Check the Glynac test log for rotation every 15 minutes
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=15min
+AccuracySec=1min
+Unit=logrotate-myapp.service
+
+[Install]
+WantedBy=timers.target
