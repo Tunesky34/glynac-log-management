@@ -318,6 +318,18 @@ The role deploys the rule file but does not automatically configure every existi
 
 ## 5. Deployment
 
+For the supplied localhost lab inventory, the complete setup command is:
+
+```bash
+./scripts/setup-lab.sh
+```
+
+Review-only setup is available with:
+
+```bash
+./scripts/setup-lab.sh --check --diff
+```
+
 ### 5.1 Validate the playbook
 
 Before deployment, run:

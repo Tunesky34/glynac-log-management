@@ -9,7 +9,7 @@ Type=oneshot
 User=root
 Group=root
 
-ExecStart=/usr/bin/python3 /opt/glynac-log-management/scripts/monitor-log-growth.py
+ExecStart=/usr/bin/python3 /opt/glynac-log-management/scripts/monitor-log-growth.py --config /etc/log-growth-monitor/monitor.json
 
 NoNewPrivileges=true
 PrivateTmp=true

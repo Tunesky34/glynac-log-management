@@ -1,7 +1,20 @@
-{{ log_files[0] }} {
+{% for log_path in log_files %}
+{{ log_path }} {
     {{ logrotate_frequency }}
     maxsize {{ logrotate_max_size }}
     rotate {{ logrotate_retention }}
+    compress
+    delaycompress
+    missingok
+    notifempty
+    create {{ logrotate_create_mode }} {{ logrotate_create_owner }} {{ logrotate_create_group }}
+}
+{% endfor %}
+
+{{ log_growth_monitor_log }} {
+    daily
+    maxsize {{ logrotate_monitor_max_size }}
+    rotate {{ logrotate_monitor_retention }}
     compress
     delaycompress
     missingok
