@@ -22,6 +22,8 @@ include_rotated: true
 logrotate_frequency: daily
 logrotate_retention: 7
 logrotate_max_size: 80M
+logrotate_monitor_retention: 7
+logrotate_monitor_max_size: 20M
 logrotate_create_mode: "0640"
 logrotate_create_owner: root
 logrotate_create_group: adm

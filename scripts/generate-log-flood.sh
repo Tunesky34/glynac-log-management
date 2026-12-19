@@ -15,8 +15,8 @@ usage() {
 [[ "$INTERVAL" =~ ^[1-9][0-9]*$ ]] || usage
 [[ "$MAX_MB" =~ ^[1-9][0-9]*$ ]] || usage
 
-if (( DURATION > 172800 || MAX_MB > 1024 )); then
-    echo "Maximum duration is 48 hours; maximum generated data is 1024 MiB."
+if (( DURATION > 172800 || MAX_MB > 2048 )); then
+    echo "Maximum duration is 48 hours; maximum generated data is 2048 MiB."
     exit 1
 fi
 

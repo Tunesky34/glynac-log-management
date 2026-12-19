@@ -1,6 +1,6 @@
 /var/log/myapp/flood-test.log {
     daily
-    maxsize 100M
+    maxsize 80M
     rotate 7
     compress
     delaycompress

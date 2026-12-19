@@ -201,6 +201,7 @@ Do not interpret a listed integration consideration as an automatically monitore
 ├── README.md
 │
 ├── docs/
+│   ├── lab-evidence.md
 │   └── runbook.md
 │
 ├── logrotate/
@@ -680,6 +681,10 @@ Runtime state, metrics and logs must not be committed to the source repository.
 
 ## 15. Testing and Validation
 
+### 15.0 Lab evidence from the supplied screenshots
+
+The Week 2, Week 3 and Week 4 screenshot evidence is summarized in [docs/lab-evidence.md](docs/lab-evidence.md). It records successful rotation checks, the deliberate short-window alert firing, and an idempotent Ansible check-mode run. It does not claim that the 48-hour soak has passed.
+
 ### 15.1 Python unit tests
 
 Run:
@@ -755,7 +760,7 @@ Before starting:
 - Confirm the metrics file is being updated.
 - Ensure the test cannot exhaust the host's disk.
 
-The script's maximum permitted duration is 48 hours and its maximum permitted data limit is 1,024 MiB.
+The script's maximum permitted duration is 48 hours and its maximum permitted data limit is 2,048 MiB. The higher limit allows a deliberate test to exceed the production alert threshold of 1 GiB.
 
 Do not remove these safeguards to increase test volume.
 
