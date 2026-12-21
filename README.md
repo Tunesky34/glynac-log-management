@@ -128,9 +128,11 @@ Do not apply the lab configuration blindly to production systems.
 **Logrotate**
 
 - Applies the configured rotation policy.
-- Uses daily rotation with an 80 MB maximum-size threshold.
+- Uses daily rotation with an 80 MB maximum-size trigger.
+- Runs through a systemd timer every 15 minutes.
 - Retains seven rotated copies by default.
 - Compresses rotated logs.
+- The 80 MB threshold is not a strict hard cap; actual file size can temporarily exceed it between rotation checks.
 
 **Growth monitoring script**
 
@@ -304,7 +306,7 @@ Restrict access to monitoring and administration ports to trusted management net
 Clone or copy the repository:
 
 ```bash
-git clone <YOUR-GITHUB-REPOSITORY-URL>
+git clone https://github.com/Tunesky34/glynac-log-management.git
 cd glynac-log-management
 ```
 
