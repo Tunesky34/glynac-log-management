@@ -1,0 +1,5 @@
+-rw-r--r-- 1 root root 20910120 Dec 22 19:30 /tmp/NomadClient432493305/9acb9439-a10f-e401-700a-3f31bceeaed2/alloc/logs/worker.stdout.3
+-rw-r--r-- 1 root root 20910075 Dec 22 19:30 /tmp/NomadClient432493305/9acb9439-a10f-e401-700a-3f31bceeaed2/alloc/logs/worker.stdout.4
+-rw-r--r-- 1 root root 20938395 Dec 22 19:30 /tmp/NomadClient432493305/9acb9439-a10f-e401-700a-3f31bceeaed2/alloc/logs/worker.stdout.5
+-rw-r--r-- 1 root root 20926635 Dec 22 19:30 /tmp/NomadClient432493305/9acb9439-a10f-e401-700a-3f31bceeaed2/alloc/logs/worker.stdout.6
+-rw-r--r-- 1 root root  3566835 Dec 22 19:30 /tmp/NomadClient432493305/9acb9439-a10f-e401-700a-3f31bceeaed2/alloc/logs/worker.stdout.7

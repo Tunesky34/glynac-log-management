@@ -1,0 +1,3 @@
+total 4
+-rw-r----- 1 postgres postgres   0 Dec 22 19:35 demo-stanza-create.log
+-rw-r----- 1 postgres postgres 284 Dec 22 19:35 demo-stanza-create.log.1.gz

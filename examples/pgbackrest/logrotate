@@ -1,0 +1,10 @@
+/var/log/pgbackrest/*.log {
+    su postgres postgres
+    daily
+    maxsize 20M
+    rotate 7
+    compress
+    missingok
+    notifempty
+    create 0640 postgres postgres
+}
