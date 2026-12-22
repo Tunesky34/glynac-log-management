@@ -8,6 +8,9 @@ import os
 import socket
 import tempfile
 import time
+import re
+import subprocess
+from decimal import Decimal
 from pathlib import Path
 
 COMPRESSED_SUFFIXES = (
@@ -107,7 +110,49 @@ def discover_files(active_path, include_rotated):
 def file_identity(file_info):
     return f"{file_info.st_dev}:{file_info.st_ino}"
 
+def get_journald_usage_bytes():
+    result = subprocess.run(
+        ["journalctl", "--disk-usage", "--no-pager"],
+        capture_output=True,
+        text=True,
+        check=True,
+        timeout=15,
+    )
 
+    match = re.search(
+        r"take up ([0-9]+(?:\.[0-9]+)?)\s*([KMGTPE]?B?)",
+        result.stdout,
+        re.IGNORECASE,
+    )
+
+    if not match:
+        raise ValueError(
+            f"Could not parse journald disk usage: {result.stdout.strip()}"
+        )
+
+    value = Decimal(match.group(1))
+    unit = match.group(2).upper()
+
+    multipliers = {
+        "B": 1,
+        "K": 1024,
+        "KB": 1024,
+        "M": 1024**2,
+        "MB": 1024**2,
+        "G": 1024**3,
+        "GB": 1024**3,
+        "T": 1024**4,
+        "TB": 1024**4,
+        "P": 1024**5,
+        "PB": 1024**5,
+        "E": 1024**6,
+        "EB": 1024**6,
+    }
+
+    if unit not in multipliers:
+        raise ValueError(f"Unsupported journald size unit: {unit}")
+
+    return int(value * multipliers[unit])
 def migrate_legacy_state(previous_state, log_path):
     if previous_state is None:
         return None
@@ -219,6 +264,7 @@ def main():
         new_state = {
             "version": 2,
             "logs": {},
+            "collectors": previous_state.get("collectors", {}),
         }
 
         metric_lines = [
@@ -337,6 +383,50 @@ def main():
                 total_growth,
             )
 
+        if config.get("journald_monitoring_enabled", False):
+            metric_lines.extend([
+                "# HELP journald_disk_usage_bytes Current disk usage of systemd journals.",
+                "# TYPE journald_disk_usage_bytes gauge",
+                "# HELP journald_disk_usage_growth_bytes_total Cumulative observed increases in systemd journal disk usage.",
+                "# TYPE journald_disk_usage_growth_bytes_total counter",
+            ])
+
+            try:
+                current_usage = get_journald_usage_bytes()
+
+                old_journal_state = (
+                    previous_state.get("collectors", {}).get("journald")
+                )
+
+                if old_journal_state is None:
+                    total_growth = 0
+                else:
+                    previous_usage = old_journal_state["last_usage_bytes"]
+                    total_growth = (
+                        old_journal_state["total_growth"]
+                        + max(0, current_usage - previous_usage)
+                    )
+
+                new_state["collectors"]["journald"] = {
+                    "last_usage_bytes": current_usage,
+                    "total_growth": total_growth,
+                }
+
+                labels = f'server="{escape_label(SERVER)}"'
+
+                metric_lines.extend([
+                    f"journald_disk_usage_bytes{{{labels}}} {current_usage}",
+                    f"journald_disk_usage_growth_bytes_total{{{labels}}} {total_growth}",
+                ])
+
+                logging.info(
+                    "Journald monitoring successful: usage=%s growth=%s",
+                    current_usage,
+                    total_growth,
+                )
+
+            except Exception:
+                logging.exception("Journald monitoring failed")
         metrics_content = "\n".join(metric_lines) + "\n"
 
         # Publish metrics first. If state saving fails, the next run

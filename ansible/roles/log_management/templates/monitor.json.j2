@@ -3,5 +3,6 @@
   "include_rotated": {{ include_rotated | to_json }},
   "state_file": "{{ log_growth_state_file }}",
   "metrics_file": "{{ log_growth_metrics_file }}",
-  "monitor_log": "{{ log_growth_monitor_log }}"
+  "monitor_log": "{{ log_growth_monitor_log }}",
+  "journald_monitoring_enabled": {{ journald_monitoring_enabled | to_json }}
 }

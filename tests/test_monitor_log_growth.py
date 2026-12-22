@@ -40,7 +40,7 @@ class LogGrowthMonitorTests(unittest.TestCase):
 
         self.config_file.write_text(json.dumps(config))
 
-    def run_monitor(self):
+    def run_monitor(self, env=None):
         result = subprocess.run(
             [
                 "python3",
@@ -50,12 +50,13 @@ class LogGrowthMonitorTests(unittest.TestCase):
             ],
             capture_output=True,
             text=True,
+            env=env,
         )
 
         self.assertEqual(
             result.returncode,
             0,
-            msg=f"Monitor failed:\n{result.stderr}",
+            f"Monitor failed:\n{result.stdout}\n{result.stderr}",
         )
 
     def metric_value(self, metric_name):
@@ -189,6 +190,48 @@ class LogGrowthMonitorTests(unittest.TestCase):
             0,
         )
 
+    def test_journald_baseline_and_growth(self):
+        import os
+        self.log_file.write_bytes(b"A" * 100)
 
+        import_dir = self.root / "bin"
+        import_dir.mkdir()
+
+        usage_file = self.root / "journal-usage.txt"
+        usage_file.write_text(
+            "Archived and active journals take up 19.2M in the file system."
+        )
+
+        mock_journalctl = import_dir / "journalctl"
+        mock_journalctl.write_text(
+            "#!/bin/sh\ncat \"$JOURNAL_USAGE_FILE\"\n"
+        )
+        mock_journalctl.chmod(0o755)
+
+        config = json.loads(self.config_file.read_text())
+        config["journald_monitoring_enabled"] = True
+        self.config_file.write_text(json.dumps(config))
+
+        env = os.environ.copy()
+        env["PATH"] = f"{import_dir}:/usr/bin:/bin"
+        env["JOURNAL_USAGE_FILE"] = str(usage_file)
+
+        self.run_monitor(env=env)
+
+        self.assertEqual(
+            self.metric_value("journald_disk_usage_growth_bytes_total"),
+            0,
+        )
+
+        usage_file.write_text(
+            "Archived and active journals take up 20.2M in the file system."
+        )
+
+        self.run_monitor(env=env)
+
+        self.assertEqual(
+            self.metric_value("journald_disk_usage_growth_bytes_total"),
+            1048576,
+        )
 if __name__ == "__main__":
     unittest.main(verbosity=2)

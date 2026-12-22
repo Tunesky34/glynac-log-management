@@ -1,163 +1,216 @@
 # Glynac Log Management and Growth Monitoring
 
-A reusable Ansible-based log management and growth-monitoring solution for Linux infrastructure.
+Reusable Ansible automation for controlled log rotation, retention, growth monitoring, Prometheus metrics and alerting on Linux servers.
 
-The project provides controlled application log rotation, cumulative log-growth monitoring, Prometheus metrics, alert rules, systemd scheduling and reusable Ansible automation.
+## 1. Project Overview
 
-**Project status:** Lab implementation deployed and validated. Extended 48-hour acceptance testing remains a separate operational validation activity.
+Log files can grow continuously and consume server storage if they are not properly managed. Uncontrolled log growth can cause disk exhaustion, application failures and operational downtime.
 
----
+This project provides a reusable log-management solution designed to:
 
-## 1. Problem Statement
+- Rotate application logs automatically.
+- Retain a controlled number of rotated log files.
+- Compress older rotated logs.
+- Monitor configured log-file growth.
+- Export custom metrics for Prometheus.
+- Detect excessive log growth and monitoring failures.
+- Deploy configurations using Ansible.
+- Support different server profiles, including gateway, worker and database servers.
+- Demonstrate safe configuration management and repeatable deployment.
 
-Unmanaged log files can consume server storage, affect application availability and make incident investigation difficult.
-
-Previous operational incidents included:
-
-- A backup log growing to approximately 9 GB.
-- System logs growing by 1.6–4 GB per day during an incident.
-- Unclear ownership of log rotation and monitoring.
-- Limited visibility into which logs were growing excessively.
-
-These problems demonstrate the need for controlled retention, monitoring, alerting and clear operational ownership.
-
-This project provides a reusable solution for managing configured log files and detecting abnormal growth.
+The project is currently validated in an Ubuntu laboratory environment.
 
 ## 2. Project Objectives
 
-The project aims to:
+The main objectives are:
 
-- Configure controlled log rotation.
-- Retain a defined number of rotated log files.
-- Monitor cumulative log growth and current file size.
-- Track uncompressed rotated copies of configured logs.
-- Export custom metrics through the Prometheus Node Exporter textfile collector.
-- Detect excessive log growth.
-- Detect stale or missing monitoring metrics.
-- Automate installation and configuration using Ansible.
-- Schedule monitoring and rotation through systemd timers.
-- Provide reusable server profiles for gateways, workers and database servers.
-- Support controlled failure and recovery demonstrations.
-- Keep potentially disruptive system-wide configuration changes disabled by default.
+1. Prevent uncontrolled growth of configured application logs.
+2. Monitor individual log files and cumulative growth.
+3. Provide visibility through Prometheus metrics.
+4. Alert on excessive growth and monitoring failures.
+5. Automate deployment through Ansible.
+6. Support safe, repeatable configuration changes.
+7. Provide operational guidance for different server roles.
+8. Validate rotation and monitoring through controlled log-generation testing.
 
-## 3. Scope and Safety
+## 3. Implemented Functionality
 
-### 3.1 Current implementation scope
+### 3.1 Application log rotation
 
-The current lab implementation monitors and rotates:
+The project uses logrotate to manage the application test log:
 
 `/var/log/myapp/flood-test.log`
 
-Uncompressed rotated copies of this same log are included in growth tracking.
+The current lab policy includes:
 
-Compressed rotated files are ignored.
+- Daily rotation.
+- A 60 MB maximum-size rotation trigger.
+- Seven retained rotated copies.
+- Compression of older rotated files.
+- Delayed compression of the most recent rotated file.
+- Automatic recreation of the active log with defined ownership and permissions.
+
+The application log is checked by a systemd timer every minute.
+
+**Important:** The maximum-size setting is a rotation trigger, not a strict hard cap. The active log may temporarily exceed the configured threshold between rotation checks.
+
+### 3.2 Growth monitoring
+
+The monitoring script tracks these configured files:
+
+- `/var/log/myapp/flood-test.log`
+- `/var/log/syslog`
+- `/var/log/auth.log`
+
+The script:
+
+- Tracks individual file sizes.
+- Calculates cumulative growth.
+- Handles file rotation and truncation.
+- Tracks uncompressed rotated copies.
+- Maintains monitoring state.
+- Exports Prometheus-compatible metrics.
+
+Ubuntu's existing rsyslog logrotate policy manages `/var/log/syslog` and `/var/log/auth.log`. The project does not introduce a duplicate rotation policy for these system logs.
+
+The project also monitors its own monitoring log through its separate logrotate configuration.
+
+Compressed rotated files are excluded from growth tracking. Writes occurring after a rotated file has been compressed or removed cannot be counted by the monitoring script.
 
 The project does not automatically monitor every file under `/var/log`.
 
-### 3.2 Optional integrations
+### 3.3 Optional integrations
 
-The following configuration features are available but disabled by default:
+The following features are available but disabled by default:
 
 | Feature | Default | Purpose |
 |---|---|---|
-| Application log rotation | Enabled | Rotates the configured test log |
-| Growth monitoring | Enabled | Tracks file growth and exports metrics |
+| Application log rotation | Enabled | Rotates configured application test log |
+| Growth monitoring | Enabled | Tracks configured log-file growth |
 | Journald configuration | Disabled | Applies reviewed journald storage limits |
 | Docker logging configuration | Disabled | Configures Docker log rotation |
 | Prometheus rules deployment | Disabled | Deploys project alert rules |
 
-Docker automation deliberately refuses to overwrite an existing `/etc/docker/daemon.json` without a reviewed merge strategy.
+Docker automation safely merges logging settings into an existing `daemon.json` configuration, preserving unrelated settings.
 
-The role does not create or modify `/var/log/myapp` by default.
+Applying Docker daemon configuration changes may restart Docker. The configured logging options apply to newly created containers; existing containers must be recreated to use the new limits.
 
-### 3.3 Important limitations
+### 3.4 Nomad and pgBackRest examples
 
-PostgreSQL, pgBackRest, Nomad and other application log sources are deployment considerations, not currently implemented automatic integrations.
+The repository includes reference configurations for:
 
-Their paths, retention policies and ownership must be reviewed before adding them to the monitoring configuration.
+- Nomad task log retention.
+- pgBackRest logging.
 
-Do not apply the lab configuration blindly to production systems.
+These are examples for deployment planning. They have not been runtime-tested on the current laboratory VM and are not automatically deployed or monitored by the current monitoring script.
+
+### 3.5 Important limitations
+
+The current monitoring implementation does not automatically monitor:
+
+- Journald journal files.
+- Docker JSON log files.
+- Nomad allocation logs.
+- PostgreSQL logs.
+- pgBackRest logs.
+
+These sources require additional configuration and integration before they can be treated as monitored log sources.
+
+Do not apply laboratory configurations blindly to production systems.
 
 ## 4. Architecture
 
 ```text
-              Linux Server
-                   |
-          Application / Test Log
-                   |
-                   v
-       /var/log/myapp/flood-test.log
-                   |
-          +--------+--------+
-          |                 |
-          v                 v
-       Logrotate       Growth Monitor
-          |                 |
-          v                 v
-     Rotated Logs       State File
+                       Linux Server
+                            |
+              +-------------+-------------+
+              |             |             |
+              v             v             v
+         Application      Syslog       Auth Logs
+           Test Log
+              |             |             |
+              +-------------+-------------+
                             |
                             v
-                    Prometheus Metrics
+                     Growth Monitor
                             |
-                            v
-                  Node Exporter Textfile
-                            |
-                            v
-                       Prometheus
-                            |
-                            v
-                       Alert Rules
-                            |
-                            v
-                    Alertmanager (optional)
+                  +---------+---------+
+                  |                   |
+                  v                   v
+             State File         Prometheus Metrics
+                                      |
+                                      v
+                              Node Exporter
+                             Textfile Collector
+                                      |
+                                      v
+                                 Prometheus
+                                      |
+                                      v
+                                 Alert Rules
+                                      |
+                                      v
+                              Alertmanager
+                               (Optional)
 
+        Application Test Log
+                 |
+                 v
+              Logrotate
+                 |
+                 v
+          Rotated Log Files
 
-                    Ansible Controller
-                            |
-                            v
-                  Reusable Ansible Role
-                            |
-             +--------------+--------------+
-             |              |              |
-             v              v              v
-          Gateway         Worker         Database
+                  Ansible Controller
+                          |
+                          v
+                Reusable Ansible Role
+                          |
+             +------------+------------+
+             |            |            |
+             v            v            v
+          Gateway       Worker      Database
 ```
 
 ### Component responsibilities
 
 **Logrotate**
 
-- Applies the configured rotation policy.
-- Uses daily rotation with an 80 MB maximum-size trigger.
-- Runs through a systemd timer every 15 minutes.
-- Retains seven rotated copies by default.
-- Compresses rotated logs.
-- The 80 MB threshold is not a strict hard cap; actual file size can temporarily exceed it between rotation checks.
+- Rotates the configured application test log.
+- Uses a 60 MB maximum-size trigger in the current lab deployment.
+- Retains seven rotated copies.
+- Compresses older rotated logs.
+- Runs through a systemd timer every minute.
 
 **Growth monitoring script**
 
 - Checks configured log files.
 - Tracks cumulative growth.
 - Tracks current file size.
+- Handles rotation and truncation.
 - Maintains monitoring state.
 - Writes Prometheus-compatible metrics.
 
 **systemd**
 
-Schedules the monitoring and rotation services.
+Schedules monitoring and rotation services.
 
-Default schedules:
+Current schedules:
 
 - Monitoring: every minute.
-- Log rotation: every 15 minutes.
+- Log rotation: every minute.
 
 **Node Exporter**
 
-Exposes the custom metrics through its textfile collector.
+Exposes custom metrics through its textfile collector.
 
 **Prometheus**
 
-Scrapes the metrics and evaluates alert rules.
+Scrapes the metrics and evaluates configured alert rules.
+
+**Alertmanager**
+
+Provides optional alert routing and notification functionality.
 
 **Ansible**
 
@@ -167,30 +220,30 @@ Deploys the monitoring script, configuration files, systemd units and optional l
 
 | Technology | Purpose |
 |---|---|
-| Ubuntu Linux | Lab and deployment operating system |
-| Python 3 | Log-growth monitoring |
+| Ubuntu Linux | Laboratory and deployment operating system |
+| Python 3 | Log-growth monitoring and controlled generation |
 | Ansible | Configuration management and automation |
-| logrotate | Log rotation and retention |
-| systemd | Scheduled services and timers |
+| logrotate | Log rotation, retention and compression |
+| systemd | Services and scheduled timers |
 | Prometheus | Metrics collection and alert evaluation |
-| Node Exporter | Textfile metric exposure |
-| Alertmanager | Optional notification routing |
-| Bash | Controlled log-generation testing |
+| Node Exporter | Custom metric exposure |
+| Alertmanager | Optional alert notification routing |
+| Docker | Optional container logging configuration |
+| Bash | Administration and validation |
 
 ## 6. Supported Log Sources
 
-The project distinguishes between currently implemented functionality and potential integration targets.
-
-| Log source | Current status | Integration consideration |
+| Log source | Current status | Notes |
 |---|---|---|
-| Application logs | Implemented for the test log | Configure actual application paths and ownership |
-| Syslog | Not automatically monitored | Review journald or syslog file locations |
-| systemd journal | Optional configuration available | Review storage limits and journal retention |
-| Docker container logs | Optional daemon configuration available | Review logging driver and per-container limits |
-| PostgreSQL logs | Not integrated | Configure database-specific paths and retention |
-| pgBackRest logs | Not integrated | Protect backup operations and diagnostic history |
-| Nomad task logs | Not integrated | Review allocation and journald logging |
-| Reverse proxy logs | Not integrated | Review access and error log volume |
+| Application test log | Implemented | Monitored and rotated by the project |
+| Syslog | Implemented | Monitored; Ubuntu manages rotation |
+| Authentication log | Implemented | Monitored; Ubuntu manages rotation |
+| systemd journal | Optional configuration | Journal file growth is not monitored |
+| Docker container logs | Optional configuration | Container growth is not monitored |
+| PostgreSQL logs | Not integrated | Requires database-specific configuration |
+| pgBackRest logs | Reference example | Not runtime-tested |
+| Nomad task logs | Reference example | Not runtime-tested |
+| Reverse proxy logs | Not integrated | Requires additional configuration |
 
 Do not interpret a listed integration consideration as an automatically monitored log source.
 
@@ -201,14 +254,16 @@ Do not interpret a listed integration consideration as an automatically monitore
 ├── .gitignore
 ├── LICENSE
 ├── README.md
-│
 ├── docs/
 │   ├── lab-evidence.md
 │   └── runbook.md
-│
+├── examples/
+│   ├── nomad/
+│   │   └── log-retention.nomad
+│   └── pgbackrest/
+│       └── logging.conf
 ├── logrotate/
 │   └── myapp
-│
 ├── monitoring/
 │   ├── alertmanager/
 │   │   └── alertmanager.yml
@@ -221,15 +276,12 @@ Do not interpret a listed integration consideration as an automatically monitore
 │       ├── log-growth-monitor.timer
 │       ├── logrotate-myapp.service
 │       └── logrotate-myapp.timer
-│
 ├── scripts/
-│   ├── generate-log-flood.sh
+│   ├── generate-log-flood.py
 │   └── monitor-log-growth.py
-│
 ├── tests/
 │   ├── log-growth.test.yml
 │   └── test_monitor_log_growth.py
-│
 └── ansible/
     ├── ansible.cfg
     ├── inventory/
@@ -239,10 +291,8 @@ Do not interpret a listed integration consideration as an automatically monitore
     │       ├── gateway.yml
     │       ├── worker.yml
     │       └── database.yml
-    │
     ├── playbooks/
     │   └── site.yml
-    │
     └── roles/
         └── log_management/
             ├── defaults/
@@ -254,8 +304,9 @@ Do not interpret a listed integration consideration as an automatically monitore
 
 ### Directory explanation
 
-- `ansible/`: Inventory, playbook, role defaults, tasks and templates.
+- `ansible/`: Inventory, playbooks, role defaults, tasks and templates.
 - `docs/`: Operational documentation and deployment runbook.
+- `examples/`: Reference configurations for additional logging systems.
 - `logrotate/`: Example logrotate configuration.
 - `monitoring/`: Prometheus rules, monitoring configuration and systemd templates.
 - `scripts/`: Monitoring and controlled log-generation scripts.
@@ -271,14 +322,14 @@ Runtime state, metrics and system configuration are stored outside the repositor
 - Ansible Core 2.14 or later.
 - SSH access for remote hosts.
 - Sudo or privilege escalation permissions.
-- Access to the target Linux servers.
+- Access to target Linux servers.
 
 ### Managed servers
 
 - Ubuntu 24.04 or a compatible systemd-based Linux distribution.
 - Python 3.
 - logrotate.
-- Sufficient disk capacity for active logs and retained rotations.
+- Sufficient disk capacity.
 - Appropriate permissions for monitored log files.
 
 ### Monitoring infrastructure
@@ -299,18 +350,16 @@ For full metrics and alerting functionality:
 | 9100 | Node Exporter metrics |
 | 9090 | Prometheus web interface and API |
 
-Restrict access to monitoring and administration ports to trusted management networks.
+Restrict monitoring and administration ports to trusted management networks.
 
 ## 9. Installation
 
-Clone or copy the repository:
+Clone the repository:
 
 ```bash
 git clone https://github.com/Tunesky34/glynac-log-management.git
 cd glynac-log-management
 ```
-
-Install Ansible on the controller if required.
 
 Review the role defaults:
 
@@ -318,21 +367,21 @@ Review the role defaults:
 cat ansible/roles/log_management/defaults/main.yml
 ```
 
-Review the localhost inventory:
+Review the inventory:
 
 ```bash
 cat ansible/inventory/hosts.yml
 ```
 
-The supplied inventory is configured for the localhost lab.
+The supplied inventory is configured for the localhost laboratory environment.
 
-For remote deployments, use `hosts.example.yml` as a starting point and replace the example addresses with actual server details.
+For remote deployments, use `hosts.example.yml` as a starting point and replace example addresses with actual server details.
 
-Configure SSH authentication and privilege escalation before deploying.
+Configure SSH authentication and privilege escalation before deployment.
 
 ## 10. Quick Start
 
-First validate the Ansible playbook:
+### 10.1 Validate the Ansible playbook
 
 ```bash
 ANSIBLE_CONFIG=ansible/ansible.cfg \
@@ -342,7 +391,7 @@ ansible-playbook \
   --syntax-check
 ```
 
-Review the proposed changes:
+### 10.2 Review proposed changes
 
 ```bash
 ANSIBLE_CONFIG=ansible/ansible.cfg \
@@ -352,7 +401,7 @@ ansible-playbook \
   --check --diff
 ```
 
-Deploy:
+### 10.3 Deploy
 
 ```bash
 ANSIBLE_CONFIG=ansible/ansible.cfg \
@@ -361,7 +410,7 @@ ansible-playbook \
   ansible/playbooks/site.yml
 ```
 
-For remote hosts, specify the appropriate inventory.
+For remote deployments, specify the appropriate inventory and privilege escalation settings.
 
 Back up existing configurations before deployment.
 
@@ -384,37 +433,53 @@ The main configuration file is:
 
 ### 11.2 Important settings
 
-| Variable | Lab default | Purpose |
-|---|---:|---|
-| `logrotate_frequency` | daily | Rotation frequency |
-| `logrotate_retention` | 7 | Number of retained rotations |
-| `logrotate_max_size` | 80M | Maximum-size rotation threshold |
-| `journald_system_max_use` | 500M | Journald storage limit |
-| `docker_log_max_size` | 50m | Docker log-file size limit |
-| `docker_log_max_file` | 5 | Number of Docker log files |
-| `log_growth_threshold_bytes` | 1073741824 | Growth alert threshold |
-| `log_growth_stale_seconds` | 180 | Stale-monitor threshold |
+| Setting | Current lab configuration | Purpose |
+|---|---|---|
+| Application log rotation | Enabled | Rotates the test log |
+| Rotation threshold | 60 MB | Maximum-size trigger |
+| Retention | 7 copies | Number of retained rotations |
+| Rotation timer | 1 minute | Checks for rotation |
+| Monitoring timer | 1 minute | Checks configured log files |
+| Docker log size | 50 MB | Optional Docker logging limit |
+| Docker log files | 5 | Optional Docker retention |
+| Journald storage | 500 MB example | Optional journald limit |
+| Growth alert threshold | 1 GiB/24 hours | Detects excessive growth |
+| Stale monitor threshold | 180 seconds | Detects monitoring failure |
 
-The journald and Docker settings are reference defaults for optional integrations. They are not automatically applied while their switches are disabled.
+Values in the role defaults and individual server profiles may differ. Review the effective configuration before deployment.
+
+Journald and Docker settings are not automatically applied while their feature switches are disabled.
 
 ### 11.3 Monitored files
 
-The current lab configuration monitors:
+The current lab monitoring configuration includes:
 
-```yaml
-log_files:
-  - /var/log/myapp/flood-test.log
-
-include_rotated: true
+```json
+{
+  "log_files": [
+    "/var/log/myapp/flood-test.log",
+    "/var/log/syslog",
+    "/var/log/auth.log"
+  ]
+}
 ```
 
-To monitor another application log, review its ownership, permissions, path, expected volume and retention requirements before adding it.
+The monitoring script also tracks uncompressed rotated copies.
+
+Before adding another file, review:
+
+- Ownership.
+- Permissions.
+- File path.
+- Expected log volume.
+- Rotation policy.
+- Retention requirements.
 
 ### 11.4 Runtime configuration
 
 The role deploys its configuration and runtime files outside the repository.
 
-See Section 14 for the runtime paths.
+See Section 14 for runtime paths.
 
 ## 12. Server Profiles
 
@@ -428,7 +493,7 @@ They are defined under:
 
 `ansible/inventory/group_vars/`
 
-The profiles provide starting points for server-specific configuration. They do not automatically discover or monitor every service log on those machines.
+These profiles provide starting points for server-specific configuration. They do not automatically discover or monitor every service log.
 
 ### 12.1 Gateway profile
 
@@ -440,7 +505,7 @@ A gateway may host:
 - Web applications.
 - Request routing components.
 
-An engineer deploying to a gateway should review the following.
+Review:
 
 **Gateway application logs**
 
@@ -448,32 +513,25 @@ Identify application access, error and diagnostic logs. Confirm their owners and
 
 **Reverse proxy logs**
 
-Review access and error logs separately. High request volumes can create significant log growth, especially during traffic spikes or incidents.
+Review access and error logs separately. High request volumes can create significant log growth.
 
 **Authentication logs**
 
-Authentication and security events may have different retention requirements. Ensure security investigations are not affected by aggressive deletion.
+Security and authentication events may have different retention requirements. Avoid aggressive deletion of records needed for investigations.
 
 **Request volume**
 
-Estimate normal and peak request rates. Use these estimates to determine suitable rotation thresholds and storage requirements.
+Estimate normal and peak request rates to determine suitable rotation thresholds.
 
 **Disk capacity**
 
-Review available storage, operating-system requirements and the space needed for active logs plus rotated copies.
+Review available storage and the space needed for active logs and rotated copies.
 
 **Rotation and retention**
 
 Adjust rotation size, frequency and retention to match traffic volume, operational requirements and security policy.
 
-The gateway profile currently provides these defaults:
-
-- Journald storage limit: 500 MB.
-- Docker log size: 50 MB.
-- Docker log files: 5.
-- Log rotation retention: 14 days.
-
-The Docker and journald values only take effect when their corresponding optional features are enabled.
+The gateway profile provides starting values for journald, Docker and retention. Optional features must be enabled and reviewed before they take effect.
 
 ### 12.2 Worker profile
 
@@ -486,62 +544,61 @@ Worker servers may host:
 - Scheduled jobs.
 - Data-processing workloads.
 
-An engineer deploying to a worker should review the following.
+Review:
 
 **Docker container logging**
 
 Identify the logging driver and determine whether container logs are written to JSON files, journald or another destination.
 
-The project provides optional Docker daemon logging configuration. Existing daemon configuration must be reviewed and safely merged.
+The project provides optional Docker daemon logging configuration. It safely merges logging settings into existing JSON configuration while preserving unrelated settings.
+
+Changes may restart Docker. Existing containers must be recreated to inherit updated logging options.
 
 **Nomad task logging**
 
-Determine how Nomad tasks produce and retain logs. Nomad task output may be available through allocation logs and the system journal.
+Nomad task log retention can be configured in job specifications using the `logs` block:
 
-Do not assume the project currently monitors Nomad allocation logs automatically.
+```hcl
+logs {
+  max_files     = 5
+  max_file_size = 20
+  disabled      = false
+}
+```
+
+These settings control task stdout/stderr retention in Nomad allocation directories.
+
+Do not apply the project's application logrotate policy to Nomad-managed allocation logs.
+
+The repository contains a reference Nomad job example. It has not been runtime-tested on the current lab VM.
 
 **Background worker logs**
 
 Identify the output of queue consumers, scheduled jobs and background services.
 
-High-volume workers can generate large logs even when the primary application is healthy.
-
 **High-volume application output**
 
 Estimate normal and peak output per workload. Consider repeated errors, retry loops and excessive debug logging.
 
-**Container count**
+**Container storage budgets**
 
-Estimate the maximum number of active containers and their expected log volume.
-
-**Per-container storage budgets**
-
-Determine an acceptable storage budget for each container or workload. Review container logging limits and host-level disk capacity together.
-
-The worker profile currently provides these defaults:
-
-- Journald storage limit: 500 MB.
-- Docker log size: 25 MB.
-- Docker log files: 5.
-- Log rotation retention: 14 days.
-
-These are starting values, not universal production limits.
+Determine acceptable storage per container and review logging limits alongside host-level disk capacity.
 
 ### 12.3 Database profile
 
 Database servers require additional care because logs support troubleshooting, auditing, backup verification and recovery.
 
-An engineer deploying to a database server should review the following.
+Review:
 
 **PostgreSQL log paths**
 
-Identify the PostgreSQL logging configuration, including:
+Identify PostgreSQL logging configuration, including:
 
-- `log_directory`.
-- `log_filename`.
-- `logging_collector`.
-- `log_rotation_age`.
-- `log_rotation_size`.
+- `log_directory`
+- `log_filename`
+- `logging_collector`
+- `log_rotation_age`
+- `log_rotation_size`
 
 Do not assume PostgreSQL logs are stored under `/var/log/postgresql` on every installation.
 
@@ -549,7 +606,7 @@ Do not assume PostgreSQL logs are stored under `/var/log/postgresql` on every in
 
 Identify where pgBackRest writes operational logs and how backup execution is recorded.
 
-Review backup completion, failure messages and retention requirements.
+The repository contains an example logging configuration. It has not been runtime-tested on the current lab VM.
 
 **Backup operations**
 
@@ -559,30 +616,17 @@ Ensure log management does not remove evidence needed to verify backup and resto
 
 **Database diagnostics**
 
-Database logs may be required for investigating slow queries, connection problems, replication failures and recovery incidents.
+Database logs may be required to investigate slow queries, connection problems, replication failures and recovery incidents.
 
 Coordinate retention with database administrators and operational requirements.
 
-**Longer retention**
-
-The database profile provides a longer starting retention period of 30 rotations.
-
-The actual retention period should follow database, compliance and incident-response requirements.
-
 **Protecting backup data**
 
-Never apply generic cleanup rules to database backup directories.
+Never apply generic cleanup rules to database backup repositories.
 
-Do not rotate, delete or modify database backup data using this project's application-log policy.
+Do not rotate, delete or modify database backup data using the project's application-log policy.
 
-The database profile currently provides:
-
-- Journald storage limit: 1 GB.
-- Docker log size: 50 MB.
-- Docker log files: 5.
-- Log rotation retention: 30 days.
-
-Journald and Docker remain disabled by default.
+The database profile provides example starting values for journald, Docker and retention. Review actual requirements before enabling optional features.
 
 ### 12.4 Profile selection
 
@@ -594,9 +638,7 @@ worker
 database
 ```
 
-Review the corresponding group variables before deployment.
-
-For example:
+Review the corresponding group variables:
 
 ```bash
 cat ansible/inventory/group_vars/gateway.yml
@@ -616,7 +658,7 @@ The monitoring script exports:
 
 | Metric | Description |
 |---|---|
-| `log_file_growth_bytes_total` | Cumulative growth detected for the monitored log |
+| `log_file_growth_bytes_total` | Cumulative growth detected for a monitored log |
 | `log_file_size_bytes` | Current monitored file size |
 | `log_growth_monitor_last_success_timestamp_seconds` | Timestamp of the last successful monitoring run |
 
@@ -628,7 +670,7 @@ The Node Exporter textfile collector must be configured to read the matching dir
 
 ### 13.2 Prometheus rules
 
-The project includes four rules.
+The project includes four alert rules.
 
 | Alert | Purpose |
 |---|---|
@@ -637,11 +679,11 @@ The project includes four rules.
 | `LogGrowthMonitorMissing` | Detects missing monitoring success metrics |
 | `LogGrowthTestAlert` | Provides a laboratory alert test |
 
-The production growth threshold is greater than 1 GiB over 24 hours.
+The growth threshold is greater than 1 GiB over 24 hours.
 
 The stale-monitor threshold is three minutes.
 
-The test alert is configured with a 20 MiB growth threshold over five minutes.
+The laboratory test alert uses a threshold of 20 MiB over five minutes.
 
 Review the rules before deployment and adjust them to match the environment.
 
@@ -683,10 +725,6 @@ Runtime state, metrics and logs must not be committed to the source repository.
 
 ## 15. Testing and Validation
 
-### 15.0 Lab evidence from the supplied screenshots
-
-The Week 2, Week 3 and Week 4 screenshot evidence is summarized in [docs/lab-evidence.md](docs/lab-evidence.md). It records successful rotation checks, the deliberate short-window alert firing, and an idempotent Ansible check-mode run. It does not claim that the 48-hour soak has passed.
-
 ### 15.1 Python unit tests
 
 Run:
@@ -708,6 +746,7 @@ The test suite validates:
 
 ```bash
 python3 -m py_compile scripts/monitor-log-growth.py
+python3 -m py_compile scripts/generate-log-flood.py
 ```
 
 ### 15.3 Ansible syntax
@@ -735,18 +774,64 @@ promtool test rules tests/log-growth.test.yml
 ### 15.6 Logrotate configuration
 
 ```bash
-logrotate --debug logrotate/myapp
+sudo logrotate -d /etc/log-growth-monitor/logrotate.conf
 ```
 
-The project has passed the six Python unit tests, Ansible syntax validation and Prometheus rule validation in the lab environment.
+### 15.7 Ansible idempotency
+
+Run the playbook twice:
+
+```bash
+ANSIBLE_ROLES_PATH="$PWD/ansible/roles" \
+ansible-playbook \
+  -i ansible/inventory/hosts.yml \
+  ansible/playbooks/site.yml -K
+```
+
+The second application should report:
+
+```text
+changed=0
+failed=0
+```
+
+This demonstrates that the role can be safely reapplied without repeatedly changing the managed configuration.
+
+### 15.8 Docker configuration
+
+Docker logging configuration is optional.
+
+Enable it for a controlled lab deployment:
+
+```bash
+ANSIBLE_ROLES_PATH="$PWD/ansible/roles" \
+ansible-playbook \
+  -i ansible/inventory/hosts.yml \
+  ansible/playbooks/site.yml \
+  -K -e docker_logging_enabled=true
+```
+
+Verify the logging driver:
+
+```bash
+sudo docker info --format '{{.LoggingDriver}}'
+```
+
+Inspect the daemon configuration:
+
+```bash
+sudo cat /etc/docker/daemon.json
+```
+
+Review the configuration before applying changes because Docker daemon updates may restart Docker.
 
 ## 16. Controlled Log Flood and 48-Hour Acceptance Test
 
 The repository includes:
 
-`scripts/generate-log-flood.sh`
+`scripts/generate-log-flood.py`
 
-The script generates controlled test log output and includes duration and data-size limits.
+The Python script generates controlled test log output with configurable rate, duration, maximum generated data and minimum free disk space.
 
 ### 16.1 Safety requirements
 
@@ -756,36 +841,67 @@ Before starting:
 
 - Confirm the target is the test log, not a production application log.
 - Check available disk space.
-- Review the generator's duration, interval and size limits.
+- Review generator settings.
 - Confirm log rotation is enabled.
 - Confirm monitoring is active.
-- Confirm the metrics file is being updated.
+- Confirm metrics are being updated.
 - Ensure the test cannot exhaust the host's disk.
 
-The script's maximum permitted duration is 48 hours and its maximum permitted data limit is 2,048 MiB. The higher limit allows a deliberate test to exceed the production alert threshold of 1 GiB.
+The generator supports:
 
-Do not remove these safeguards to increase test volume.
+- A configurable generation rate.
+- A configurable duration.
+- A maximum generated-data limit.
+- A minimum free-space safeguard.
+- Graceful handling of termination signals.
+- Reopening the active log during generation so it can continue after rotation.
 
-### 16.2 Acceptance procedure
+### 16.2 Current laboratory test configuration
 
-The 48-hour acceptance test should be conducted as a monitored soak test.
+The current 48-hour test was started with:
 
-1. Deploy the project to an isolated lab host.
-2. Record the initial active log size and available disk space.
-3. Record the monitoring metric baseline.
-4. Start controlled log generation using reviewed generator settings.
-5. Keep the monitoring and rotation timers active.
-6. Check that metrics continue to update.
-7. Inspect rotation and retention behaviour.
-8. Review Prometheus alerts during the test.
-9. Record any service failures, missing metrics or unexpected disk growth.
-10. Stop the generator at the planned end of the test.
-11. Verify that the monitoring service remains healthy.
-12. Record final disk usage, log sizes, rotation files and alert status.
+```bash
+sudo systemd-run \
+  --unit=glynac-flood-test-2 \
+  --description="Glynac 48-hour controlled log flood test" \
+  /usr/bin/python3 /home/ubuntu/projects/glynac-log-management/scripts/generate-log-flood.py \
+  --log-file /var/log/myapp/flood-test.log \
+  --rate-gib-per-day 2 \
+  --duration-seconds 172800 \
+  --max-size-gib 5 \
+  --min-free-gib 10
+```
 
-The 48-hour duration describes the acceptance observation period. It does not require generating logs continuously at maximum volume.
+Configuration:
 
-### 16.3 Acceptance criteria
+| Setting | Value |
+|---|---|
+| Generation rate | 2 GiB/day |
+| Duration | 48 hours |
+| Expected generated data | Approximately 4 GiB |
+| Maximum generated data | 5 GiB |
+| Minimum free disk space | 10 GiB |
+| Target | `/var/log/myapp/flood-test.log` |
+
+The systemd transient service allows the generator to continue independently of an SSH session.
+
+### 16.3 Acceptance procedure
+
+1. Deploy the project to an isolated laboratory host.
+2. Record initial disk usage and available space.
+3. Record initial active log size.
+4. Record the monitoring metric baseline.
+5. Start controlled log generation.
+6. Keep monitoring and rotation timers active.
+7. Check that metrics continue updating.
+8. Inspect rotation and retention behaviour.
+9. Review Prometheus alert states.
+10. Record service failures, missing metrics or unexpected disk growth.
+11. Stop the generator at the planned end.
+12. Verify monitoring and rotation services remain healthy.
+13. Record final disk usage, log sizes, rotated files and alert status.
+
+### 16.4 Acceptance criteria
 
 | Area | Expected result |
 |---|---|
@@ -796,9 +912,13 @@ The 48-hour duration describes the acceptance observation period. It does not re
 | Metrics | Prometheus receives valid custom metrics |
 | Alerting | Relevant alert rules evaluate correctly |
 | Service health | Monitoring and required services remain operational |
-| Recovery | Normal operation continues after the generator stops |
+| Recovery | Normal operation continues after generation stops |
 
-### 16.4 Test evidence
+The 60 MB rotation setting is a trigger, not an absolute maximum file size.
+
+The 1 GiB/24-hour growth alert should be evaluated over its full observation window. The separate 20 MiB/5-minute test alert may not fire at the configured 2 GiB/day generation rate; it has been tested independently using a temporarily lowered threshold.
+
+### 16.5 Test evidence
 
 Record:
 
@@ -812,43 +932,39 @@ Record:
 - Monitoring service logs.
 - Any failures and corrective actions.
 
-**Status:** The current lab validation confirms the monitoring, rotation configuration, metrics and alerting pipeline. A complete 48-hour acceptance test has not yet been established by the existing test evidence.
+**Current status:** The controlled 48-hour test is in progress. Initial validation has confirmed that the generator remains active after rotation, the active log is recreated, older rotated files are compressed, Prometheus growth metrics remain available, and monitoring freshness metrics are being exported. The complete 48-hour acceptance test has not yet passed.
 
-## 17. Break/Fix Demonstration
+## 17. Break/Fix Demonstrations
 
-The project supports controlled failure and recovery demonstrations.
+### 17.1 Log rotation
 
-### Demonstration 1: Log rotation configuration
-
-In an isolated lab:
+In an isolated laboratory:
 
 1. Temporarily disable the project's logrotate configuration.
-2. Confirm the monitoring script continues to collect metrics.
+2. Confirm the monitoring script continues collecting metrics.
 3. Restore the rotation configuration.
-4. Validate the configuration with logrotate.
-5. Use an isolated test file to demonstrate actual rotation and recovery.
+4. Validate it with logrotate.
+5. Use an isolated test file to demonstrate rotation and recovery.
 
-The previous lab demonstration successfully rotated an isolated recovery test file. It did not establish that the original 80 MB production-style threshold was triggered again.
+The laboratory has demonstrated successful rotation of the application test log and continued log generation after rotation.
 
-### Demonstration 2: Docker logging configuration
+### 17.2 Docker logging configuration
 
-This is an optional demonstration.
+Use a disposable container and review existing Docker daemon configuration before making changes.
 
-Use a disposable container and review the existing Docker daemon configuration before making changes.
+The current role safely merges logging settings into existing `daemon.json` configuration while preserving unrelated settings.
 
-The current role deliberately refuses to overwrite an existing `daemon.json`.
-
-Docker logging settings may require controlled container recreation to take effect.
+Docker daemon changes may require a controlled restart. Existing containers must be recreated to use updated logging options.
 
 Preserve container volumes and application data.
 
-### Demonstration 3: Prometheus alert
+### 17.3 Prometheus alert
 
-The lab demonstration temporarily lowered the test alert threshold to 1 KiB.
+The laboratory test temporarily lowered the test alert threshold to demonstrate alert firing.
 
 New log growth caused `LogGrowthTestAlert` to enter the firing state.
 
-The original 20 MiB test threshold was subsequently restored and validated.
+The original 20 MiB/5-minute threshold was subsequently restored and validated.
 
 Do not leave temporary test thresholds in the final configuration.
 
@@ -883,22 +999,14 @@ sudo cat /var/lib/prometheus/node-exporter/log_growth.prom
 ### Logrotate validation
 
 ```bash
-sudo logrotate --debug /etc/log-growth-monitor/logrotate.conf
+sudo logrotate -d /etc/log-growth-monitor/logrotate.conf
 ```
 
-### Ansible syntax
+### Prometheus alerts
 
 ```bash
-ANSIBLE_CONFIG=ansible/ansible.cfg \
-ansible-playbook \
-  -i ansible/inventory/hosts.yml \
-  ansible/playbooks/site.yml \
-  --syntax-check
+curl -s http://localhost:9090/api/v1/alerts | python3 -m json.tool
 ```
-
-### Prometheus targets
-
-Check the Prometheus Targets page and confirm Node Exporter is reachable.
 
 ### Disk usage
 
@@ -919,16 +1027,19 @@ Investigate excessive growth before deleting or compressing files.
 - Confirm Prometheus loads the intended alert rules.
 - Configure Alertmanager receivers separately if notifications are required.
 - Back up existing configuration before deployment.
-- Do not overwrite existing Docker daemon configuration without a reviewed merge.
+- Review Docker daemon configuration before enabling Docker logging automation.
+- Remember that Docker logging limits apply to newly created containers.
 - Do not apply journald limits without reviewing host requirements.
-- Compressed rotated files are excluded from late-write tracking. If a rotated file is compressed or removed between monitoring runs, subsequent writes to that file cannot be counted.
+- Compressed rotated files are excluded from late-write tracking.
+- Avoid duplicate rotation policies for system-managed logs.
+- Do not apply generic log cleanup rules to database backup repositories.
 - Review optional integrations before enabling them in production.
 
 ## 20. Operational Runbook
 
 The detailed operational runbook is available here:
 
-[docs/runbook.md](docs/runbook.md)
+`docs/runbook.md`
 
 It covers:
 
@@ -947,22 +1058,24 @@ The current implementation is a reusable foundation, not a complete integration 
 
 Known limitations:
 
-- The lab currently monitors only `/var/log/myapp/flood-test.log`.
+- The monitoring script currently monitors the application test log, syslog and auth.log.
+- Journald journal-file growth is not monitored.
 - PostgreSQL and pgBackRest log discovery and monitoring are not implemented.
 - Nomad allocation log monitoring is not implemented.
 - Docker configuration is optional and disabled by default.
+- Docker container log growth is not included in the current monitoring metrics.
 - Journald configuration is optional and disabled by default.
 - Prometheus rule deployment is optional and disabled by default.
-- Compressed rotated files are not included in late-write tracking.
+- Compressed rotated files are excluded from late-write tracking.
 - Alertmanager notification receivers require separate configuration.
-- The 48-hour acceptance test requires a separate documented execution and evidence record.
+- The complete 48-hour acceptance test must finish before it can be marked as passed.
 
 Potential future improvements:
 
-- Configurable application log discovery.
-- PostgreSQL and pgBackRest integration.
+- PostgreSQL and pgBackRest monitoring integration.
 - Nomad allocation log monitoring.
-- Per-container Docker log monitoring.
+- Docker container log monitoring.
+- Journald growth monitoring.
 - Per-server growth thresholds.
 - Automated 48-hour acceptance testing.
 - Alertmanager notification integration.
@@ -972,7 +1085,7 @@ Potential future improvements:
 
 MIT License.
 
-See [LICENSE](LICENSE) for details.
+See `LICENSE` for details.
 
 ---
 

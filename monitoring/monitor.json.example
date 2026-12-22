@@ -1,6 +1,8 @@
 {
   "log_files": [
-    "/var/log/myapp/flood-test.log"
+    "/var/log/myapp/flood-test.log",
+    "/var/log/syslog",
+    "/var/log/auth.log"
   ],
   "include_rotated": true,
   "state_file": "/var/lib/log-growth-monitor/state.json",

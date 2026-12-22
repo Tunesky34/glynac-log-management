@@ -14,11 +14,13 @@
     mode: "0755"
 
 - name: Deploy log growth alert rules
-  ansible.builtin.copy:
+  ansible.builtin.template:
     src: "{{ role_path }}/../../../monitoring/rules/log-growth.yml"
     dest: /etc/prometheus/rules/log-growth.yml
     owner: root
     group: root
     mode: "0644"
+    variable_start_string: "[["
+    variable_end_string: "]]"
     validate: "promtool check rules %s"
   notify: Reload Prometheus

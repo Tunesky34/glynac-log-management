@@ -3,6 +3,7 @@
 log_management_enabled: true
 logrotate_enabled: true
 journald_enabled: false
+journald_monitoring_enabled: true
 docker_logging_enabled: false
 log_growth_monitor_enabled: true
 prometheus_rules_enabled: false
@@ -15,13 +16,17 @@ log_management_packages:
 # Only this log is monitored and rotated in the current lab.
 log_files:
   - /var/log/myapp/flood-test.log
-
+  - /var/log/syslog
+  - /var/log/auth.log
 include_rotated: true
-
+# Only application logs managed by this project's logrotate policy.
+# Ubuntu's rsyslog policy manages syslog and auth.log.
+logrotate_files:
+  - /var/log/myapp/flood-test.log
 # Log rotation
 logrotate_frequency: daily
 logrotate_retention: 7
-logrotate_max_size: 80M
+logrotate_max_size: 60M
 logrotate_monitor_retention: 7
 logrotate_monitor_max_size: 20M
 logrotate_create_mode: "0640"
@@ -59,4 +64,4 @@ docker_log_max_size: 50m
 docker_log_max_file: "5"
 
 # Preserve existing application log directory permissions by default.
-log_management_manage_log_directory: false
+log_management_manage_log_directory: true

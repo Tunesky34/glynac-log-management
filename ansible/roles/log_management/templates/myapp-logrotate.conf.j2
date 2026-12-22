@@ -1,4 +1,4 @@
-{% for log_path in log_files %}
+{% for log_path in logrotate_files %}
 {{ log_path }} {
     {{ logrotate_frequency }}
     maxsize {{ logrotate_max_size }}
@@ -7,7 +7,12 @@
     delaycompress
     missingok
     notifempty
+{% if log_path in ['/var/log/syslog', '/var/log/auth.log'] %}
+    su syslog adm
+    create 0640 syslog adm
+{% else %}
     create {{ logrotate_create_mode }} {{ logrotate_create_owner }} {{ logrotate_create_group }}
+{% endif %}
 }
 {% endfor %}
 

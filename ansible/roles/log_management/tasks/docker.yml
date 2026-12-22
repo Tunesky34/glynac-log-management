@@ -4,12 +4,45 @@
     path: /etc/docker/daemon.json
   register: docker_daemon_config
 
-- name: Stop if Docker configuration needs a safe merge
-  ansible.builtin.fail:
-    msg: >-
-      Docker logging automation requires a reviewed merge strategy.
-      The existing daemon.json must not be overwritten.
+- name: Read existing Docker daemon configuration
+  ansible.builtin.slurp:
+    src: /etc/docker/daemon.json
+  register: docker_daemon_config_raw
   when: docker_daemon_config.stat.exists
+
+- name: Parse existing Docker configuration
+  ansible.builtin.set_fact:
+    docker_daemon_existing_config: >-
+      {{
+        (docker_daemon_config_raw.content | b64decode | from_json)
+        if docker_daemon_config.stat.exists
+        else {}
+      }}
+
+- name: Validate existing Docker configuration structure
+  ansible.builtin.assert:
+    that:
+      - docker_daemon_existing_config is mapping
+      - >-
+        docker_daemon_existing_config.get('log-opts', {})
+        is mapping
+    fail_msg: "Existing Docker daemon configuration is not a valid mapping."
+
+- name: Merge Docker logging settings
+  ansible.builtin.set_fact:
+    docker_daemon_merged_config: >-
+      {{
+        docker_daemon_existing_config | combine(
+          {
+            'log-driver': 'json-file',
+            'log-opts': {
+              'max-size': docker_log_max_size,
+              'max-file': docker_log_max_file
+            }
+          },
+          recursive=True
+        )
+      }}
 
 - name: Create Docker configuration directory
   ansible.builtin.file:
@@ -19,9 +52,9 @@
     group: root
     mode: "0755"
 
-- name: Deploy Docker logging defaults
-  ansible.builtin.template:
-    src: daemon.json.j2
+- name: Deploy merged Docker logging configuration
+  ansible.builtin.copy:
+    content: "{{ docker_daemon_merged_config | to_nice_json }}\n"
     dest: /etc/docker/daemon.json
     owner: root
     group: root

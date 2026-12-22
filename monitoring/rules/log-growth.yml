@@ -6,7 +6,7 @@ groups:
       # Production acceptance rule:
       # More than 1 GiB of growth during a 24-hour window.
       - alert: LogGrowingTooFast
-        expr: increase(log_file_growth_bytes_total[24h]) > 1073741824
+        expr: increase(log_file_growth_bytes_total[24h]) > [[ log_growth_threshold_bytes ]]
         for: 1m
         labels:
           severity: warning
@@ -14,7 +14,7 @@ groups:
           summary: "Log file is growing too quickly on {{ $labels.server }}"
           description: >-
             Log file {{ $labels.file }} on {{ $labels.server }}
-            has grown by more than 1 GiB in the last 24 hours.
+            has grown by more than the configured threshold in the last 24 hours.
 
       # Detect a monitor that has stopped reporting.
       - alert: LogGrowthMonitorStale
@@ -53,3 +53,14 @@ groups:
             The monitored log file {{ $labels.file }} on {{ $labels.server }}
             grew by more than 20 MiB during the last 5 minutes.
 
+           # Alert when systemd journal usage exceeds 1 GiB.
+      - alert: JournaldUsageTooHigh
+        expr: journald_disk_usage_bytes > 1073741824
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Systemd journal usage is high on {{ $labels.server }}"
+          description: >-
+            Systemd journal disk usage on {{ $labels.server }}
+            has exceeded 1 GiB for more than 5 minutes.
