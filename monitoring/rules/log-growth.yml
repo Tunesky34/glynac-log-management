@@ -64,3 +64,11 @@ groups:
           description: >-
             Systemd journal disk usage on {{ $labels.server }}
             has exceeded 1 GiB for more than 5 minutes.
+
+      - alert: JournaldGrowingTooFast
+        expr: increase(journald_disk_usage_growth_bytes_total[24h]) > [[ log_growth_threshold_bytes ]]
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Journal is growing too quickly on {{ $labels.server }}"
