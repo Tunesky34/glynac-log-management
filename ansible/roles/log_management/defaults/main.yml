@@ -65,3 +65,7 @@ docker_log_max_file: "5"
 
 # Preserve existing application log directory permissions by default.
 log_management_manage_log_directory: true
+
+# Docker log growth monitoring
+docker_log_monitoring_enabled: false
+docker_containers_dir: /var/lib/docker/containers

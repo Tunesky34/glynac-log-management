@@ -278,13 +278,28 @@ def main():
 
         current_timestamp = time.time()
 
+        docker_paths = set()
+        docker_seen_before = "docker" in new_state["collectors"]
+        if config.get("docker_log_monitoring_enabled", False):
+            containers = Path(config["docker_containers_dir"])
+            docker_paths = {str(p) for p in containers.glob("*/*-json.log")}
+            new_state["collectors"]["docker"] = {"initialized": True}
+        else:
+            new_state["collectors"].pop("docker", None)
+        log_paths = log_paths + sorted(docker_paths)
+
         for configured_path in log_paths:
             active_path = Path(configured_path)
 
-            discovered = discover_files(
-                active_path,
-                include_rotated,
-            )
+            try:
+                discovered = discover_files(
+                    active_path,
+                    include_rotated,
+                )
+            except FileNotFoundError:
+                if configured_path in docker_paths:
+                    continue  # container removed during this run
+                raise
 
             old_log_state = (
                 previous_state.get("logs", {}).get(
@@ -331,7 +346,9 @@ def main():
                             candidate,
                         )
 
-                elif not has_previous_log_state:
+                elif not has_previous_log_state and not (
+                    configured_path in docker_paths and docker_seen_before
+                ):
                     # First run: establish a baseline without
                     # counting the existing file size as new growth.
                     delta = 0
@@ -368,11 +385,13 @@ def main():
             metric_lines.extend([
                 f"log_file_growth_bytes_total{{{labels}}} {total_growth}",
                 f"log_file_size_bytes{{{labels}}} {active_size}",
-                (
+            ])
+
+            if configured_path not in docker_paths:
+                metric_lines.append(
                     "log_growth_monitor_last_success_timestamp_seconds"
                     f"{{{labels}}} {current_timestamp}"
-                ),
-            ])
+                )
 
             logging.info(
                 "Monitoring successful: file=%s size=%s "
