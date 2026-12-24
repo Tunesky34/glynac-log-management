@@ -932,7 +932,7 @@ Record:
 - Monitoring service logs.
 - Any failures and corrective actions.
 
-**Current status:** The controlled 48-hour test is in progress. Initial validation has confirmed that the generator remains active after rotation, the active log is recreated, older rotated files are compressed, Prometheus growth metrics remain available, and monitoring freshness metrics are being exported. The complete 48-hour acceptance test has not yet passed.
+**Current status:** The 48-hour flood test completed on 24 December 2026. See docs/evidence/flood-test-results.md.
 
 ## 17. Break/Fix Demonstrations
 

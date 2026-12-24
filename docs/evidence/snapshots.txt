@@ -1,0 +1,1024 @@
+Tue Dec 22 14:02:05 UTC 2026
+total 82832
+-rw-r----- 1 root adm 19845120 Dec 22 14:02 flood-test.log
+-rw-r----- 1 root adm 64126976 Dec 22 13:48 flood-test.log.1
+-rw-r----- 1 root adm   280383 Dec 22 13:05 flood-test.log.2.gz
+-rw-r----- 1 root adm   272576 Dec 22 12:22 flood-test.log.3.gz
+-rw-r----- 1 root adm   280956 Dec 22 07:51 flood-test.log.4.gz
+81M	/var/log/myapp
+22M	/var/log
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        77G  4.0G   73G   6% /
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 357520263
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 18862080
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/syslog"} 239154
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/syslog"} 981318
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/auth.log"} 138594
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/auth.log"} 330652
+
+Tue Dec 22 15:00:01 UTC 2026
+total 104852
+-rw-r----- 1 root adm 42110976 Dec 22 15:00 flood-test.log
+-rw-r----- 1 root adm 64126976 Dec 22 14:31 flood-test.log.1
+-rw-r----- 1 root adm   280560 Dec 22 13:48 flood-test.log.2.gz
+-rw-r----- 1 root adm   280383 Dec 22 13:05 flood-test.log.3.gz
+-rw-r----- 1 root adm   272576 Dec 22 12:22 flood-test.log.4.gz
+-rw-r----- 1 root adm   280956 Dec 22 07:51 flood-test.log.5.gz
+103M	/var/log/myapp
+22M	/var/log
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        77G  4.1G   73G   6% /
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 444531591
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 41746432
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/syslog"} 351641
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/syslog"} 1093805
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/auth.log"} 210839
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/auth.log"} 402897
+
+Tue Dec 22 16:00:01 UTC 2026
+total 67544
+-rw-r----- 1 root adm  3346432 Dec 22 16:00 flood-test.log
+-rw-r----- 1 root adm 64131072 Dec 22 15:57 flood-test.log.1
+-rw-r----- 1 root adm   280772 Dec 22 15:14 flood-test.log.2.gz
+-rw-r----- 1 root adm   280716 Dec 22 14:31 flood-test.log.3.gz
+-rw-r----- 1 root adm   280560 Dec 22 13:48 flood-test.log.4.gz
+-rw-r----- 1 root adm   280383 Dec 22 13:05 flood-test.log.5.gz
+-rw-r----- 1 root adm   272576 Dec 22 12:22 flood-test.log.6.gz
+-rw-r----- 1 root adm   280956 Dec 22 07:51 flood-test.log.7.gz
+66M	/var/log/myapp
+22M	/var/log
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        77G  4.0G   73G   6% /
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 534242183
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 3203072
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/syslog"} 441424
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/syslog"} 1183588
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/auth.log"} 257847
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/auth.log"} 449905
+
+Tue Dec 22 17:00:01 UTC 2026
+total 92304
+-rw-r----- 1 root adm 28823552 Dec 22 17:00 flood-test.log
+-rw-r----- 1 root adm 64000000 Dec 22 16:40 flood-test.log.1
+-rw-r----- 1 root adm   280691 Dec 22 15:57 flood-test.log.2.gz
+-rw-r----- 1 root adm   280772 Dec 22 15:14 flood-test.log.3.gz
+-rw-r----- 1 root adm   280716 Dec 22 14:31 flood-test.log.4.gz
+-rw-r----- 1 root adm   280560 Dec 22 13:48 flood-test.log.5.gz
+-rw-r----- 1 root adm   280383 Dec 22 13:05 flood-test.log.6.gz
+-rw-r----- 1 root adm   272576 Dec 22 12:22 flood-test.log.7.gz
+91M	/var/log/myapp
+31M	/var/log
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        77G  4.1G   73G   6% /
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 623117191
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 28078080
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/syslog"} 502995
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/syslog"} 1245159
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/auth.log"} 260145
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/auth.log"} 452203
+
+Tue Dec 22 18:00:01 UTC 2026
+total 117196
+-rw-r----- 1 root adm 54427648 Dec 22 18:00 flood-test.log
+-rw-r----- 1 root adm 63877120 Dec 22 17:23 flood-test.log.1
+-rw-r----- 1 root adm   280091 Dec 22 16:40 flood-test.log.2.gz
+-rw-r----- 1 root adm   280691 Dec 22 15:57 flood-test.log.3.gz
+-rw-r----- 1 root adm   280772 Dec 22 15:14 flood-test.log.4.gz
+-rw-r----- 1 root adm   280716 Dec 22 14:31 flood-test.log.5.gz
+-rw-r----- 1 root adm   280560 Dec 22 13:48 flood-test.log.6.gz
+-rw-r----- 1 root adm   280383 Dec 22 13:05 flood-test.log.7.gz
+115M	/var/log/myapp
+31M	/var/log
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        77G  4.1G   73G   6% /
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 712950663
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 54034432
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/syslog"} 567086
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/syslog"} 1309250
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/auth.log"} 261923
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/auth.log"} 453981
+
+Tue Dec 22 19:00:01 UTC 2026
+total 80644
+-rw-r----- 1 root adm 16752640 Dec 22 19:00 flood-test.log
+-rw-r----- 1 root adm 64126976 Dec 22 18:48 flood-test.log.1
+-rw-r----- 1 root adm   275713 Dec 22 18:05 flood-test.log.2.gz
+-rw-r----- 1 root adm   279606 Dec 22 17:23 flood-test.log.3.gz
+-rw-r----- 1 root adm   280091 Dec 22 16:40 flood-test.log.4.gz
+-rw-r----- 1 root adm   280691 Dec 22 15:57 flood-test.log.5.gz
+-rw-r----- 1 root adm   280772 Dec 22 15:14 flood-test.log.6.gz
+-rw-r----- 1 root adm   280716 Dec 22 14:31 flood-test.log.7.gz
+79M	/var/log/myapp
+31M	/var/log
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        77G  4.1G   73G   6% /
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 801338247
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 15286272
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/syslog"} 628943
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/syslog"} 1371107
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/auth.log"} 264474
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/auth.log"} 456532
+
+Tue Dec 22 20:00:01 UTC 2026
+total 105416
+-rw-r----- 1 root adm 42119168 Dec 22 20:00 flood-test.log
+-rw-r----- 1 root adm 64126976 Dec 22 19:31 flood-test.log.1
+-rw-r----- 1 root adm   280670 Dec 22 18:48 flood-test.log.2.gz
+-rw-r----- 1 root adm   275713 Dec 22 18:05 flood-test.log.3.gz
+-rw-r----- 1 root adm   279606 Dec 22 17:23 flood-test.log.4.gz
+-rw-r----- 1 root adm   280091 Dec 22 16:40 flood-test.log.5.gz
+-rw-r----- 1 root adm   280691 Dec 22 15:57 flood-test.log.6.gz
+-rw-r----- 1 root adm   280772 Dec 22 15:14 flood-test.log.7.gz
+103M	/var/log/myapp
+31M	/var/log
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        77G  4.4G   73G   6% /
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 891552647
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 41373696
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/syslog"} 756749
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/syslog"} 1498913
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/auth.log"} 288220
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/auth.log"} 480278
+
+Tue Dec 22 21:00:01 UTC 2026
+total 67540
+-rw-r----- 1 root adm  3346432 Dec 22 21:00 flood-test.log
+-rw-r----- 1 root adm 64122880 Dec 22 20:57 flood-test.log.1
+-rw-r----- 1 root adm   280678 Dec 22 20:14 flood-test.log.2.gz
+-rw-r----- 1 root adm   280655 Dec 22 19:31 flood-test.log.3.gz
+-rw-r----- 1 root adm   280670 Dec 22 18:48 flood-test.log.4.gz
+-rw-r----- 1 root adm   275713 Dec 22 18:05 flood-test.log.5.gz
+-rw-r----- 1 root adm   279606 Dec 22 17:23 flood-test.log.6.gz
+-rw-r----- 1 root adm   280091 Dec 22 16:40 flood-test.log.7.gz
+66M	/var/log/myapp
+31M	/var/log
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        77G  4.4G   73G   6% /
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 981406599
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 2977792
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/syslog"} 820330
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/syslog"} 1562494
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/auth.log"} 289998
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/auth.log"} 482056
+
+Tue Dec 22 22:00:01 UTC 2026
+total 92312
+-rw-r----- 1 root adm 28700672 Dec 22 22:00 flood-test.log
+-rw-r----- 1 root adm 64126976 Dec 22 21:40 flood-test.log.1
+-rw-r----- 1 root adm   280705 Dec 22 20:57 flood-test.log.2.gz
+-rw-r----- 1 root adm   280678 Dec 22 20:14 flood-test.log.3.gz
+-rw-r----- 1 root adm   280655 Dec 22 19:31 flood-test.log.4.gz
+-rw-r----- 1 root adm   280670 Dec 22 18:48 flood-test.log.5.gz
+-rw-r----- 1 root adm   275713 Dec 22 18:05 flood-test.log.6.gz
+-rw-r----- 1 root adm   279606 Dec 22 17:23 flood-test.log.7.gz
+91M	/var/log/myapp
+31M	/var/log
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        77G  4.4G   73G   6% /
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 1070138247
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 27582464
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/syslog"} 882798
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/syslog"} 1624962
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/auth.log"} 292101
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/auth.log"} 484159
+
+Tue Dec 22 23:00:01 UTC 2026
+total 117068
+-rw-r----- 1 root adm 54050816 Dec 22 23:00 flood-test.log
+-rw-r----- 1 root adm 64126976 Dec 22 22:23 flood-test.log.1
+-rw-r----- 1 root adm   280633 Dec 22 21:40 flood-test.log.2.gz
+-rw-r----- 1 root adm   280705 Dec 22 20:57 flood-test.log.3.gz
+-rw-r----- 1 root adm   280678 Dec 22 20:14 flood-test.log.4.gz
+-rw-r----- 1 root adm   280655 Dec 22 19:31 flood-test.log.5.gz
+-rw-r----- 1 root adm   280670 Dec 22 18:48 flood-test.log.6.gz
+-rw-r----- 1 root adm   275713 Dec 22 18:05 flood-test.log.7.gz
+115M	/var/log/myapp
+31M	/var/log
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        77G  4.4G   73G   6% /
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 1160360839
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 53678080
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/syslog"} 945372
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/syslog"} 1687536
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/auth.log"} 293997
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/auth.log"} 486055
+
+Wed Dec 23 00:00:01 UTC 2026
+total 78832
+-rw-r----- 1 root adm 14893056 Dec 23 00:00 flood-test.log
+-rw-r----- 1 root adm 64126976 Dec 22 23:50 flood-test.log.1
+-rw-r----- 1 root adm   282443 Dec 22 23:07 flood-test.log.2.gz
+-rw-r----- 1 root adm   280696 Dec 22 22:23 flood-test.log.3.gz
+-rw-r----- 1 root adm   280633 Dec 22 21:40 flood-test.log.4.gz
+-rw-r----- 1 root adm   280705 Dec 22 20:57 flood-test.log.5.gz
+-rw-r----- 1 root adm   280678 Dec 22 20:14 flood-test.log.6.gz
+-rw-r----- 1 root adm   280655 Dec 22 19:31 flood-test.log.7.gz
+77M	/var/log/myapp
+31M	/var/log
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        77G  4.4G   73G   6% /
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 1249096583
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 13774848
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/syslog"} 1008509
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/syslog"} 1750673
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/auth.log"} 296431
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/auth.log"} 488489
+
+Wed Dec 23 01:00:01 UTC 2026
+total 88464
+-rw-r----- 1 root adm 24748032 Dec 23 01:00 flood-test.log
+-rw-r----- 1 root adm 64348160 Dec 23 00:43 flood-test.log.1
+-rw-r----- 1 root adm    67136 Dec 23 00:00 flood-test.log.2.gz
+-rw-r----- 1 root adm   280981 Dec 22 23:50 flood-test.log.3.gz
+-rw-r----- 1 root adm   282443 Dec 22 23:07 flood-test.log.4.gz
+-rw-r----- 1 root adm   280696 Dec 22 22:23 flood-test.log.5.gz
+-rw-r----- 1 root adm   280633 Dec 22 21:40 flood-test.log.6.gz
+-rw-r----- 1 root adm   280705 Dec 22 20:57 flood-test.log.7.gz
+87M	/var/log/myapp
+32M	/var/log
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        77G  4.4G   73G   6% /
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 1339319175
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 24375296
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/syslog"} 1081102
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/syslog"} 1823266
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/auth.log"} 298805
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/auth.log"} 490863
+
+Wed Dec 23 02:00:01 UTC 2026
+total 113004
+-rw-r----- 1 root adm 49950720 Dec 23 02:00 flood-test.log
+-rw-r----- 1 root adm 64274432 Dec 23 01:26 flood-test.log.1
+-rw-r----- 1 root adm   282158 Dec 23 00:43 flood-test.log.2.gz
+-rw-r----- 1 root adm    67136 Dec 23 00:00 flood-test.log.3.gz
+-rw-r----- 1 root adm   280981 Dec 22 23:50 flood-test.log.4.gz
+-rw-r----- 1 root adm   282443 Dec 22 23:07 flood-test.log.5.gz
+-rw-r----- 1 root adm   280696 Dec 22 22:23 flood-test.log.6.gz
+-rw-r----- 1 root adm   280633 Dec 22 21:40 flood-test.log.7.gz
+111M	/var/log/myapp
+32M	/var/log
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        77G  4.4G   73G   6% /
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 1428050823
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 48832512
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/syslog"} 1153068
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/syslog"} 1895232
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/auth.log"} 300985
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/auth.log"} 493043
+
+Wed Dec 23 03:00:01 UTC 2026
+total 74992
+-rw-r----- 1 root adm 11546624 Dec 23 03:00 flood-test.log
+-rw-r----- 1 root adm 63754240 Dec 23 02:52 flood-test.log.1
+-rw-r----- 1 root adm   281286 Dec 23 02:09 flood-test.log.2.gz
+-rw-r----- 1 root adm   281938 Dec 23 01:26 flood-test.log.3.gz
+-rw-r----- 1 root adm   282158 Dec 23 00:43 flood-test.log.4.gz
+-rw-r----- 1 root adm    67136 Dec 23 00:00 flood-test.log.5.gz
+-rw-r----- 1 root adm   280981 Dec 22 23:50 flood-test.log.6.gz
+-rw-r----- 1 root adm   282443 Dec 22 23:07 flood-test.log.7.gz
+74M	/var/log/myapp
+32M	/var/log
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        77G  4.4G   73G   6% /
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 1517904775
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 10805248
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/syslog"} 1225528
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/syslog"} 1967692
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/auth.log"} 302985
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/auth.log"} 495043
+
+Wed Dec 23 04:00:01 UTC 2026
+total 100112
+-rw-r----- 1 root adm 38010880 Dec 23 04:00 flood-test.log
+-rw-r----- 1 root adm 63012864 Dec 23 03:34 flood-test.log.1
+-rw-r----- 1 root adm   279588 Dec 23 02:52 flood-test.log.2.gz
+-rw-r----- 1 root adm   281286 Dec 23 02:09 flood-test.log.3.gz
+-rw-r----- 1 root adm   281938 Dec 23 01:26 flood-test.log.4.gz
+-rw-r----- 1 root adm   282158 Dec 23 00:43 flood-test.log.5.gz
+-rw-r----- 1 root adm    67136 Dec 23 00:00 flood-test.log.6.gz
+-rw-r----- 1 root adm   280981 Dec 22 23:50 flood-test.log.7.gz
+98M	/var/log/myapp
+32M	/var/log
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        77G  4.4G   73G   6% /
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 1607009159
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 36896768
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/syslog"} 1298230
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/syslog"} 2040394
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/auth.log"} 305414
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/auth.log"} 497472
+
+Wed Dec 23 05:00:01 UTC 2026
+total 125956
+-rw-r----- 1 root adm 63242240 Dec 23 05:00 flood-test.log
+-rw-r----- 1 root adm 64249856 Dec 23 04:17 flood-test.log.1
+-rw-r----- 1 root adm   276387 Dec 23 03:34 flood-test.log.2.gz
+-rw-r----- 1 root adm   279588 Dec 23 02:52 flood-test.log.3.gz
+-rw-r----- 1 root adm   281286 Dec 23 02:09 flood-test.log.4.gz
+-rw-r----- 1 root adm   281938 Dec 23 01:26 flood-test.log.5.gz
+-rw-r----- 1 root adm   282158 Dec 23 00:43 flood-test.log.6.gz
+-rw-r----- 1 root adm    67136 Dec 23 00:00 flood-test.log.7.gz
+124M	/var/log/myapp
+32M	/var/log
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        77G  4.5G   73G   6% /
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 1697231751
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 62869504
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/syslog"} 1370033
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/syslog"} 2112197
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/auth.log"} 307192
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/auth.log"} 499250
+
+Wed Dec 23 06:00:01 UTC 2026
+total 87944
+-rw-r----- 1 root adm 23998464 Dec 23 06:00 flood-test.log
+-rw-r----- 1 root adm 64356352 Dec 23 05:43 flood-test.log.1
+-rw-r----- 1 root adm   282262 Dec 23 05:00 flood-test.log.2.gz
+-rw-r----- 1 root adm   281857 Dec 23 04:17 flood-test.log.3.gz
+-rw-r----- 1 root adm   276387 Dec 23 03:34 flood-test.log.4.gz
+-rw-r----- 1 root adm   279588 Dec 23 02:52 flood-test.log.5.gz
+-rw-r----- 1 root adm   281286 Dec 23 02:09 flood-test.log.6.gz
+-rw-r----- 1 root adm   281938 Dec 23 01:26 flood-test.log.7.gz
+86M	/var/log/myapp
+32M	/var/log
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        77G  4.4G   73G   6% /
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 1785967495
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 22880256
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/syslog"} 1444008
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/syslog"} 2186172
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/auth.log"} 308970
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/auth.log"} 501028
+
+Wed Dec 23 07:00:01 UTC 2026
+total 112476
+-rw-r----- 1 root adm 48852992 Dec 23 07:00 flood-test.log
+-rw-r----- 1 root adm 64622592 Dec 23 06:27 flood-test.log.1
+-rw-r----- 1 root adm   282284 Dec 23 05:43 flood-test.log.2.gz
+-rw-r----- 1 root adm   282262 Dec 23 05:00 flood-test.log.3.gz
+-rw-r----- 1 root adm   281857 Dec 23 04:17 flood-test.log.4.gz
+-rw-r----- 1 root adm   276387 Dec 23 03:34 flood-test.log.5.gz
+-rw-r----- 1 root adm   279588 Dec 23 02:52 flood-test.log.6.gz
+-rw-r----- 1 root adm   281286 Dec 23 02:09 flood-test.log.7.gz
+110M	/var/log/myapp
+33M	/var/log
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        77G  4.5G   73G   6% /
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 1876472711
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 48762880
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/syslog"} 1518126
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/syslog"} 2260290
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/auth.log"} 311758
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/auth.log"} 503816
+
+Wed Dec 23 08:00:01 UTC 2026
+total 74108
+-rw-r----- 1 root adm 10055680 Dec 23 08:00 flood-test.log
+-rw-r----- 1 root adm 64126976 Dec 23 07:53 flood-test.log.1
+-rw-r----- 1 root adm   281386 Dec 23 07:10 flood-test.log.2.gz
+-rw-r----- 1 root adm   283334 Dec 23 06:27 flood-test.log.3.gz
+-rw-r----- 1 root adm   282284 Dec 23 05:43 flood-test.log.4.gz
+-rw-r----- 1 root adm   282262 Dec 23 05:00 flood-test.log.5.gz
+-rw-r----- 1 root adm   281857 Dec 23 04:17 flood-test.log.6.gz
+-rw-r----- 1 root adm   276387 Dec 23 03:34 flood-test.log.7.gz
+73M	/var/log/myapp
+33M	/var/log
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        77G  4.4G   73G   6% /
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 1965151111
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 9166848
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/syslog"} 1589590
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/syslog"} 2331754
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/auth.log"} 313536
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/auth.log"} 505594
+
+Wed Dec 23 09:00:01 UTC 2026
+total 98872
+-rw-r----- 1 root adm 35414016 Dec 23 09:00 flood-test.log
+-rw-r----- 1 root adm 64122880 Dec 23 08:36 flood-test.log.1
+-rw-r----- 1 root adm   281076 Dec 23 07:53 flood-test.log.2.gz
+-rw-r----- 1 root adm   281386 Dec 23 07:10 flood-test.log.3.gz
+-rw-r----- 1 root adm   283334 Dec 23 06:27 flood-test.log.4.gz
+-rw-r----- 1 root adm   282284 Dec 23 05:43 flood-test.log.5.gz
+-rw-r----- 1 root adm   282262 Dec 23 05:00 flood-test.log.6.gz
+-rw-r----- 1 root adm   281857 Dec 23 04:17 flood-test.log.7.gz
+97M	/var/log/myapp
+33M	/var/log
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        77G  4.4G   73G   6% /
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 2055377799
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 35270656
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/syslog"} 1662884
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/syslog"} 2405048
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/auth.log"} 318383
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/auth.log"} 510441
+
+Wed Dec 23 10:00:01 UTC 2026
+total 123632
+-rw-r----- 1 root adm 60764160 Dec 23 10:00 flood-test.log
+-rw-r----- 1 root adm 64126976 Dec 23 09:19 flood-test.log.1
+-rw-r----- 1 root adm   281166 Dec 23 08:36 flood-test.log.2.gz
+-rw-r----- 1 root adm   281076 Dec 23 07:53 flood-test.log.3.gz
+-rw-r----- 1 root adm   281386 Dec 23 07:10 flood-test.log.4.gz
+-rw-r----- 1 root adm   283334 Dec 23 06:27 flood-test.log.5.gz
+-rw-r----- 1 root adm   282284 Dec 23 05:43 flood-test.log.6.gz
+-rw-r----- 1 root adm   282262 Dec 23 05:00 flood-test.log.7.gz
+121M	/var/log/myapp
+33M	/var/log
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        77G  4.5G   73G   6% /
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 2143880071
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 59645952
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/syslog"} 1734700
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/syslog"} 2476864
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/auth.log"} 320161
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/auth.log"} 512219
+
+Wed Dec 23 11:00:01 UTC 2026
+total 86852
+-rw-r----- 1 root adm 23105536 Dec 23 11:00 flood-test.log
+-rw-r----- 1 root adm 64126976 Dec 23 10:44 flood-test.log.1
+-rw-r----- 1 root adm   276329 Dec 23 10:01 flood-test.log.2.gz
+-rw-r----- 1 root adm   281255 Dec 23 09:19 flood-test.log.3.gz
+-rw-r----- 1 root adm   281166 Dec 23 08:36 flood-test.log.4.gz
+-rw-r----- 1 root adm   281076 Dec 23 07:53 flood-test.log.5.gz
+-rw-r----- 1 root adm   281386 Dec 23 07:10 flood-test.log.6.gz
+-rw-r----- 1 root adm   283334 Dec 23 06:27 flood-test.log.7.gz
+85M	/var/log/myapp
+33M	/var/log
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        77G  4.4G   73G   6% /
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 2232841095
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 21471232
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/syslog"} 1805498
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/syslog"} 2547662
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/auth.log"} 321939
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/auth.log"} 513997
+
+Wed Dec 23 12:00:01 UTC 2026
+total 111608
+-rw-r----- 1 root adm 48459776 Dec 23 12:00 flood-test.log
+-rw-r----- 1 root adm 64126976 Dec 23 11:27 flood-test.log.1
+-rw-r----- 1 root adm   281266 Dec 23 10:44 flood-test.log.2.gz
+-rw-r----- 1 root adm   276329 Dec 23 10:01 flood-test.log.3.gz
+-rw-r----- 1 root adm   281255 Dec 23 09:19 flood-test.log.4.gz
+-rw-r----- 1 root adm   281166 Dec 23 08:36 flood-test.log.5.gz
+-rw-r----- 1 root adm   281076 Dec 23 07:53 flood-test.log.6.gz
+-rw-r----- 1 root adm   281386 Dec 23 07:10 flood-test.log.7.gz
+109M	/var/log/myapp
+33M	/var/log
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        77G  4.5G   73G   6% /
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 2323207047
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 47710208
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/syslog"} 1889757
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/syslog"} 2631921
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/auth.log"} 326243
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/auth.log"} 518301
+
+Wed Dec 23 13:00:01 UTC 2026
+total 74832
+-rw-r----- 1 root adm 10805248 Dec 23 13:00 flood-test.log
+-rw-r----- 1 root adm 64126976 Dec 23 12:52 flood-test.log.1
+-rw-r----- 1 root adm   276271 Dec 23 12:09 flood-test.log.2.gz
+-rw-r----- 1 root adm   281263 Dec 23 11:27 flood-test.log.3.gz
+-rw-r----- 1 root adm   281266 Dec 23 10:44 flood-test.log.4.gz
+-rw-r----- 1 root adm   276329 Dec 23 10:01 flood-test.log.5.gz
+-rw-r----- 1 root adm   281255 Dec 23 09:19 flood-test.log.6.gz
+-rw-r----- 1 root adm   281166 Dec 23 08:36 flood-test.log.7.gz
+74M	/var/log/myapp
+33M	/var/log
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        77G  4.4G   73G   6% /
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 2413208455
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 10579968
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/syslog"} 1961441
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/syslog"} 2703605
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/auth.log"} 328258
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/auth.log"} 520316
+
+Wed Dec 23 14:00:01 UTC 2026
+total 99592
+-rw-r----- 1 root adm 36159488 Dec 23 14:00 flood-test.log
+-rw-r----- 1 root adm 64126976 Dec 23 13:35 flood-test.log.1
+-rw-r----- 1 root adm   281198 Dec 23 12:52 flood-test.log.2.gz
+-rw-r----- 1 root adm   276271 Dec 23 12:09 flood-test.log.3.gz
+-rw-r----- 1 root adm   281263 Dec 23 11:27 flood-test.log.4.gz
+-rw-r----- 1 root adm   281266 Dec 23 10:44 flood-test.log.5.gz
+-rw-r----- 1 root adm   276329 Dec 23 10:01 flood-test.log.6.gz
+-rw-r----- 1 root adm   281255 Dec 23 09:19 flood-test.log.7.gz
+98M	/var/log/myapp
+33M	/var/log
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        77G  4.4G   73G   6% /
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 2501792647
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 35037184
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/syslog"} 2034262
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/syslog"} 2776426
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/auth.log"} 330248
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/auth.log"} 522306
+
+Wed Dec 23 15:00:01 UTC 2026
+total 124348
+-rw-r----- 1 root adm 61509632 Dec 23 15:00 flood-test.log
+-rw-r----- 1 root adm 64126976 Dec 23 14:18 flood-test.log.1
+-rw-r----- 1 root adm   281202 Dec 23 13:35 flood-test.log.2.gz
+-rw-r----- 1 root adm   281198 Dec 23 12:52 flood-test.log.3.gz
+-rw-r----- 1 root adm   276271 Dec 23 12:09 flood-test.log.4.gz
+-rw-r----- 1 root adm   281263 Dec 23 11:27 flood-test.log.5.gz
+-rw-r----- 1 root adm   281266 Dec 23 10:44 flood-test.log.6.gz
+-rw-r----- 1 root adm   276329 Dec 23 10:01 flood-test.log.7.gz
+122M	/var/log/myapp
+33M	/var/log
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        77G  4.5G   73G   6% /
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 2592019335
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 61136896
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/syslog"} 2106096
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/syslog"} 2848260
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/auth.log"} 332759
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/auth.log"} 524817
+
+Wed Dec 23 16:00:01 UTC 2026
+total 86480
+-rw-r----- 1 root adm 22728704 Dec 23 16:00 flood-test.log
+-rw-r----- 1 root adm 64126976 Dec 23 15:44 flood-test.log.1
+-rw-r----- 1 root adm   281242 Dec 23 15:01 flood-test.log.2.gz
+-rw-r----- 1 root adm   281151 Dec 23 14:18 flood-test.log.3.gz
+-rw-r----- 1 root adm   281202 Dec 23 13:35 flood-test.log.4.gz
+-rw-r----- 1 root adm   281198 Dec 23 12:52 flood-test.log.5.gz
+-rw-r----- 1 root adm   276271 Dec 23 12:09 flood-test.log.6.gz
+-rw-r----- 1 root adm   281263 Dec 23 11:27 flood-test.log.7.gz
+85M	/var/log/myapp
+34M	/var/log
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        77G  4.4G   73G   6% /
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 2680750983
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 21614592
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/syslog"} 2177477
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/syslog"} 2919641
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/auth.log"} 334683
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/auth.log"} 526741
+
+Wed Dec 23 17:00:01 UTC 2026
+total 111244
+-rw-r----- 1 root adm 47861760 Dec 23 17:00 flood-test.log
+-rw-r----- 1 root adm 64352256 Dec 23 16:27 flood-test.log.1
+-rw-r----- 1 root adm   281236 Dec 23 15:44 flood-test.log.2.gz
+-rw-r----- 1 root adm   281242 Dec 23 15:01 flood-test.log.3.gz
+-rw-r----- 1 root adm   281151 Dec 23 14:18 flood-test.log.4.gz
+-rw-r----- 1 root adm   281202 Dec 23 13:35 flood-test.log.5.gz
+-rw-r----- 1 root adm   281198 Dec 23 12:52 flood-test.log.6.gz
+-rw-r----- 1 root adm   276271 Dec 23 12:09 flood-test.log.7.gz
+109M	/var/log/myapp
+34M	/var/log
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        77G  4.5G   73G   6% /
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 2770973575
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 47484928
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/syslog"} 2249389
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/syslog"} 2991553
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/auth.log"} 336863
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/auth.log"} 528921
+
+Wed Dec 23 18:00:01 UTC 2026
+total 72916
+-rw-r----- 1 root adm  8921088 Dec 23 18:00 flood-test.log
+-rw-r----- 1 root adm 64040960 Dec 23 17:54 flood-test.log.1
+-rw-r----- 1 root adm   282310 Dec 23 17:11 flood-test.log.2.gz
+-rw-r----- 1 root adm   282260 Dec 23 16:27 flood-test.log.3.gz
+-rw-r----- 1 root adm   281236 Dec 23 15:44 flood-test.log.4.gz
+-rw-r----- 1 root adm   281242 Dec 23 15:01 flood-test.log.5.gz
+-rw-r----- 1 root adm   281151 Dec 23 14:18 flood-test.log.6.gz
+-rw-r----- 1 root adm   281202 Dec 23 13:35 flood-test.log.7.gz
+72M	/var/log/myapp
+34M	/var/log
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        77G  4.4G   73G   6% /
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 2859705223
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 7798784
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/syslog"} 2322116
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/syslog"} 3064280
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/auth.log"} 338641
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/auth.log"} 530699
+
+Wed Dec 23 19:00:01 UTC 2026
+total 97756
+-rw-r----- 1 root adm 34279424 Dec 23 19:00 flood-test.log
+-rw-r----- 1 root adm 64118784 Dec 23 18:37 flood-test.log.1
+-rw-r----- 1 root adm   280861 Dec 23 17:54 flood-test.log.2.gz
+-rw-r----- 1 root adm   282310 Dec 23 17:11 flood-test.log.3.gz
+-rw-r----- 1 root adm   282260 Dec 23 16:27 flood-test.log.4.gz
+-rw-r----- 1 root adm   281236 Dec 23 15:44 flood-test.log.5.gz
+-rw-r----- 1 root adm   281242 Dec 23 15:01 flood-test.log.6.gz
+-rw-r----- 1 root adm   281151 Dec 23 14:18 flood-test.log.7.gz
+96M	/var/log/myapp
+34M	/var/log
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        77G  4.4G   73G   6% /
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 2949559175
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 33533952
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/syslog"} 2393860
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/syslog"} 3136024
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/auth.log"} 340957
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/auth.log"} 533015
+
+Wed Dec 23 20:00:01 UTC 2026
+total 122520
+-rw-r----- 1 root adm 59621376 Dec 23 20:00 flood-test.log
+-rw-r----- 1 root adm 64135168 Dec 23 19:20 flood-test.log.1
+-rw-r----- 1 root adm   281208 Dec 23 18:37 flood-test.log.2.gz
+-rw-r----- 1 root adm   280861 Dec 23 17:54 flood-test.log.3.gz
+-rw-r----- 1 root adm   282310 Dec 23 17:11 flood-test.log.4.gz
+-rw-r----- 1 root adm   282260 Dec 23 16:27 flood-test.log.5.gz
+-rw-r----- 1 root adm   281236 Dec 23 15:44 flood-test.log.6.gz
+-rw-r----- 1 root adm   281242 Dec 23 15:01 flood-test.log.7.gz
+120M	/var/log/myapp
+34M	/var/log
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        77G  4.5G   73G   6% /
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 3038528391
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 58368000
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/syslog"} 2466426
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/syslog"} 3208590
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/auth.log"} 342845
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/auth.log"} 534903
+
+Wed Dec 23 21:00:00 UTC 2026
+total 85732
+-rw-r----- 1 root adm 21962752 Dec 23 21:00 flood-test.log
+-rw-r----- 1 root adm 64126976 Dec 23 20:45 flood-test.log.1
+-rw-r----- 1 root adm   276185 Dec 23 20:02 flood-test.log.2.gz
+-rw-r----- 1 root adm   281265 Dec 23 19:20 flood-test.log.3.gz
+-rw-r----- 1 root adm   281208 Dec 23 18:37 flood-test.log.4.gz
+-rw-r----- 1 root adm   280861 Dec 23 17:54 flood-test.log.5.gz
+-rw-r----- 1 root adm   282310 Dec 23 17:11 flood-test.log.6.gz
+-rw-r----- 1 root adm   282260 Dec 23 16:27 flood-test.log.7.gz
+84M	/var/log/myapp
+42M	/var/log
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        77G  4.5G   73G   6% /
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 3128886151
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 21614592
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/syslog"} 2538691
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/syslog"} 3280855
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/auth.log"} 345569
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/auth.log"} 537627
+
+Wed Dec 23 22:00:01 UTC 2026
+total 110512
+-rw-r----- 1 root adm 46964736 Dec 23 22:00 flood-test.log
+-rw-r----- 1 root adm 64499712 Dec 23 21:28 flood-test.log.1
+-rw-r----- 1 root adm   281308 Dec 23 20:45 flood-test.log.2.gz
+-rw-r----- 1 root adm   276185 Dec 23 20:02 flood-test.log.3.gz
+-rw-r----- 1 root adm   281265 Dec 23 19:20 flood-test.log.4.gz
+-rw-r----- 1 root adm   281208 Dec 23 18:37 flood-test.log.5.gz
+-rw-r----- 1 root adm   280861 Dec 23 17:54 flood-test.log.6.gz
+-rw-r----- 1 root adm   282310 Dec 23 17:11 flood-test.log.7.gz
+108M	/var/log/myapp
+42M	/var/log
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        77G  4.5G   73G   6% /
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 3217486727
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 45715456
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/syslog"} 2610568
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/syslog"} 3352732
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/auth.log"} 347684
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/auth.log"} 539742
+
+Wed Dec 23 23:00:01 UTC 2026
+total 72288
+-rw-r----- 1 root adm  8192000 Dec 23 23:00 flood-test.log
+-rw-r----- 1 root adm 64126976 Dec 23 22:54 flood-test.log.1
+-rw-r----- 1 root adm   281246 Dec 23 22:11 flood-test.log.2.gz
+-rw-r----- 1 root adm   282812 Dec 23 21:28 flood-test.log.3.gz
+-rw-r----- 1 root adm   281308 Dec 23 20:45 flood-test.log.4.gz
+-rw-r----- 1 root adm   276185 Dec 23 20:02 flood-test.log.5.gz
+-rw-r----- 1 root adm   281265 Dec 23 19:20 flood-test.log.6.gz
+-rw-r----- 1 root adm   281208 Dec 23 18:37 flood-test.log.7.gz
+71M	/var/log/myapp
+42M	/var/log
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        77G  4.4G   73G   6% /
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 3307844487
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 7819264
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/syslog"} 2682312
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/syslog"} 3424476
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/auth.log"} 349934
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/auth.log"} 541992
+
+Thu Dec 24 00:00:02 UTC 2026
+total 97060
+-rw-r----- 1 root adm 33558528 Dec 24 00:00 flood-test.log
+-rw-r----- 1 root adm 64126976 Dec 23 23:37 flood-test.log.1
+-rw-r----- 1 root adm   281144 Dec 23 22:54 flood-test.log.2.gz
+-rw-r----- 1 root adm   281246 Dec 23 22:11 flood-test.log.3.gz
+-rw-r----- 1 root adm   282812 Dec 23 21:28 flood-test.log.4.gz
+-rw-r----- 1 root adm   281308 Dec 23 20:45 flood-test.log.5.gz
+-rw-r----- 1 root adm   276185 Dec 23 20:02 flood-test.log.6.gz
+-rw-r----- 1 root adm   281265 Dec 23 19:20 flood-test.log.7.gz
+95M	/var/log/myapp
+43M	/var/log
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        77G  4.5G   73G   6% /
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 3396211591
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 32059392
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/syslog"} 2755401
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/syslog"} 3497565
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/auth.log"} 445221
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/auth.log"} 637279
+
+Thu Dec 24 01:00:01 UTC 2026
+total 88868
+-rw-r----- 1 root adm 26468352 Dec 24 01:00 flood-test.log
+-rw-r----- 1 root adm 62959616 Dec 24 00:42 flood-test.log.1
+-rw-r----- 1 root adm   147396 Dec 24 00:00 flood-test.log.2.gz
+-rw-r----- 1 root adm   281282 Dec 23 23:37 flood-test.log.3.gz
+-rw-r----- 1 root adm   281144 Dec 23 22:54 flood-test.log.4.gz
+-rw-r----- 1 root adm   281246 Dec 23 22:11 flood-test.log.5.gz
+-rw-r----- 1 root adm   282812 Dec 23 21:28 flood-test.log.6.gz
+-rw-r----- 1 root adm   281308 Dec 23 20:45 flood-test.log.7.gz
+87M	/var/log/myapp
+43M	/var/log
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        77G  4.5G   73G   6% /
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 3486782343
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 26075136
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/syslog"} 2828689
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/syslog"} 3570853
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/auth.log"} 447649
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/auth.log"} 639707
+
+Thu Dec 24 02:00:01 UTC 2026
+total 114764
+-rw-r----- 1 root adm 51818496 Dec 24 02:00 flood-test.log
+-rw-r----- 1 root adm 64131072 Dec 24 01:25 flood-test.log.1
+-rw-r----- 1 root adm   276133 Dec 24 00:42 flood-test.log.2.gz
+-rw-r----- 1 root adm   147396 Dec 24 00:00 flood-test.log.3.gz
+-rw-r----- 1 root adm   281282 Dec 23 23:37 flood-test.log.4.gz
+-rw-r----- 1 root adm   281144 Dec 23 22:54 flood-test.log.5.gz
+-rw-r----- 1 root adm   281246 Dec 23 22:11 flood-test.log.6.gz
+-rw-r----- 1 root adm   282812 Dec 23 21:28 flood-test.log.7.gz
+113M	/var/log/myapp
+43M	/var/log
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        77G  4.5G   73G   6% /
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 3575169927
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 50331648
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/syslog"} 2900950
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/syslog"} 3643114
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/auth.log"} 449427
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/auth.log"} 641485
+
+Thu Dec 24 03:00:01 UTC 2026
+total 76888
+-rw-r----- 1 root adm 13041664 Dec 24 03:00 flood-test.log
+-rw-r----- 1 root adm 64126976 Dec 24 02:51 flood-test.log.1
+-rw-r----- 1 root adm   281268 Dec 24 02:08 flood-test.log.2.gz
+-rw-r----- 1 root adm   281290 Dec 24 01:25 flood-test.log.3.gz
+-rw-r----- 1 root adm   276133 Dec 24 00:42 flood-test.log.4.gz
+-rw-r----- 1 root adm   147396 Dec 24 00:00 flood-test.log.5.gz
+-rw-r----- 1 root adm   281282 Dec 23 23:37 flood-test.log.6.gz
+-rw-r----- 1 root adm   281144 Dec 23 22:54 flood-test.log.7.gz
+76M	/var/log/myapp
+43M	/var/log
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        77G  4.4G   73G   6% /
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 3665388423
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 12296192
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/syslog"} 2973819
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/syslog"} 3715983
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/auth.log"} 451205
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/auth.log"} 643263
+
+Thu Dec 24 04:00:01 UTC 2026
+total 101644
+-rw-r----- 1 root adm 38023168 Dec 24 04:00 flood-test.log
+-rw-r----- 1 root adm 64495616 Dec 24 03:34 flood-test.log.1
+-rw-r----- 1 root adm   281287 Dec 24 02:51 flood-test.log.2.gz
+-rw-r----- 1 root adm   281268 Dec 24 02:08 flood-test.log.3.gz
+-rw-r----- 1 root adm   281290 Dec 24 01:25 flood-test.log.4.gz
+-rw-r----- 1 root adm   276133 Dec 24 00:42 flood-test.log.5.gz
+-rw-r----- 1 root adm   147396 Dec 24 00:00 flood-test.log.6.gz
+-rw-r----- 1 root adm   281282 Dec 23 23:37 flood-test.log.7.gz
+100M	/var/log/myapp
+43M	/var/log
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        77G  4.5G   73G   6% /
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 3754124167
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 36536320
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/syslog"} 3045406
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/syslog"} 3787570
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/auth.log"} 453357
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/auth.log"} 645415
+
+Thu Dec 24 05:00:01 UTC 2026
+total 63552
+-rw-r----- 1 root adm   368640 Dec 24 05:00 flood-test.log
+-rw-r----- 1 root adm 63008768 Dec 24 04:59 flood-test.log.1
+-rw-r----- 1 root adm   281256 Dec 24 04:17 flood-test.log.2.gz
+-rw-r----- 1 root adm   282812 Dec 24 03:34 flood-test.log.3.gz
+-rw-r----- 1 root adm   281287 Dec 24 02:51 flood-test.log.4.gz
+-rw-r----- 1 root adm   281268 Dec 24 02:08 flood-test.log.5.gz
+-rw-r----- 1 root adm   281290 Dec 24 01:25 flood-test.log.6.gz
+-rw-r----- 1 root adm   276133 Dec 24 00:42 flood-test.log.7.gz
+63M	/var/log/myapp
+43M	/var/log
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        77G  4.4G   73G   6% /
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 3844715399
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 63000576
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/syslog"} 3116901
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/syslog"} 3859065
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/auth.log"} 455971
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/auth.log"} 648029
+
+Thu Dec 24 06:00:01 UTC 2026
+total 89400
+-rw-r----- 1 root adm 25714688 Dec 24 06:00 flood-test.log
+-rw-r----- 1 root adm 64126976 Dec 24 05:42 flood-test.log.1
+-rw-r----- 1 root adm   276321 Dec 24 04:59 flood-test.log.2.gz
+-rw-r----- 1 root adm   281256 Dec 24 04:17 flood-test.log.3.gz
+-rw-r----- 1 root adm   282812 Dec 24 03:34 flood-test.log.4.gz
+-rw-r----- 1 root adm   281287 Dec 24 02:51 flood-test.log.5.gz
+-rw-r----- 1 root adm   281268 Dec 24 02:08 flood-test.log.6.gz
+-rw-r----- 1 root adm   281290 Dec 24 01:25 flood-test.log.7.gz
+88M	/var/log/myapp
+43M	/var/log
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        77G  4.5G   73G   6% /
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 3933447047
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 24596480
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/syslog"} 3192126
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/syslog"} 3934290
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/auth.log"} 457749
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/auth.log"} 649807
+
+Thu Dec 24 07:00:01 UTC 2026
+total 114156
+-rw-r----- 1 root adm 51064832 Dec 24 07:00 flood-test.log
+-rw-r----- 1 root adm 64126976 Dec 24 06:25 flood-test.log.1
+-rw-r----- 1 root adm   281117 Dec 24 05:42 flood-test.log.2.gz
+-rw-r----- 1 root adm   276321 Dec 24 04:59 flood-test.log.3.gz
+-rw-r----- 1 root adm   281256 Dec 24 04:17 flood-test.log.4.gz
+-rw-r----- 1 root adm   282812 Dec 24 03:34 flood-test.log.5.gz
+-rw-r----- 1 root adm   281287 Dec 24 02:51 flood-test.log.6.gz
+-rw-r----- 1 root adm   281268 Dec 24 02:08 flood-test.log.7.gz
+112M	/var/log/myapp
+44M	/var/log
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        77G  4.5G   72G   6% /
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 4023300999
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 50323456
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/syslog"} 3266482
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/syslog"} 4008646
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/auth.log"} 459926
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/auth.log"} 651984
+
+Thu Dec 24 08:00:01 UTC 2026
+total 76292
+-rw-r----- 1 root adm 13402112 Dec 24 08:00 flood-test.log
+-rw-r----- 1 root adm 63016960 Dec 24 07:51 flood-test.log.1
+-rw-r----- 1 root adm   281220 Dec 24 07:08 flood-test.log.2.gz
+-rw-r----- 1 root adm   281269 Dec 24 06:25 flood-test.log.3.gz
+-rw-r----- 1 root adm   281117 Dec 24 05:42 flood-test.log.4.gz
+-rw-r----- 1 root adm   276321 Dec 24 04:59 flood-test.log.5.gz
+-rw-r----- 1 root adm   281256 Dec 24 04:17 flood-test.log.6.gz
+-rw-r----- 1 root adm   282812 Dec 24 03:34 flood-test.log.7.gz
+75M	/var/log/myapp
+44M	/var/log
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        77G  4.5G   73G   6% /
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 4112405383
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 12283904
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/syslog"} 3338005
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/syslog"} 4080169
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/auth.log"} 461704
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/auth.log"} 653762
+
+Thu Dec 24 09:00:01 UTC 2026
+total 102124
+-rw-r----- 1 root adm 38748160 Dec 24 09:00 flood-test.log
+-rw-r----- 1 root adm 64131072 Dec 24 08:34 flood-test.log.1
+-rw-r----- 1 root adm   276352 Dec 24 07:51 flood-test.log.2.gz
+-rw-r----- 1 root adm   281220 Dec 24 07:08 flood-test.log.3.gz
+-rw-r----- 1 root adm   281269 Dec 24 06:25 flood-test.log.4.gz
+-rw-r----- 1 root adm   281117 Dec 24 05:42 flood-test.log.5.gz
+-rw-r----- 1 root adm   276321 Dec 24 04:59 flood-test.log.6.gz
+-rw-r----- 1 root adm   281256 Dec 24 04:17 flood-test.log.7.gz
+100M	/var/log/myapp
+44M	/var/log
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        77G  4.5G   72G   6% /
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 4202611591
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 38359040
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/syslog"} 3409869
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/syslog"} 4152033
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/auth.log"} 463482
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/auth.log"} 655540
+
+Thu Dec 24 09:19:47 UTC 2026
+total 68292
+-rw-r----- 1 root adm  5242880 Dec 24 09:19 flood-test.log
+-rw-r----- 1 root adm 62992384 Dec 24 09:16 flood-test.log.1
+-rw-r----- 1 root adm   281235 Dec 24 08:34 flood-test.log.2.gz
+-rw-r----- 1 root adm   276352 Dec 24 07:51 flood-test.log.3.gz
+-rw-r----- 1 root adm   281220 Dec 24 07:08 flood-test.log.4.gz
+-rw-r----- 1 root adm   281269 Dec 24 06:25 flood-test.log.5.gz
+-rw-r----- 1 root adm   281117 Dec 24 05:42 flood-test.log.6.gz
+-rw-r----- 1 root adm   276321 Dec 24 04:59 flood-test.log.7.gz
+67M	/var/log/myapp
+44M	/var/log
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        77G  4.4G   73G   6% /
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 4231709575
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 4464640
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/syslog"} 3437698
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/syslog"} 4179862
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/auth.log"} 465502
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/auth.log"} 657560
+
+Thu Dec 24 10:00:01 UTC 2026
+total 65360
+-rw-r----- 1 root adm  1110016 Dec 24 10:00 flood-test.log
+-rw-r----- 1 root adm 64126976 Dec 24 09:59 flood-test.log.1
+-rw-r----- 1 root adm   276184 Dec 24 09:16 flood-test.log.2.gz
+-rw-r----- 1 root adm   281235 Dec 24 08:34 flood-test.log.3.gz
+-rw-r----- 1 root adm   276352 Dec 24 07:51 flood-test.log.4.gz
+-rw-r----- 1 root adm   281220 Dec 24 07:08 flood-test.log.5.gz
+-rw-r----- 1 root adm   281269 Dec 24 06:25 flood-test.log.6.gz
+-rw-r----- 1 root adm   281117 Dec 24 05:42 flood-test.log.7.gz
+64M	/var/log/myapp
+44M	/var/log
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        77G  4.4G   73G   6% /
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 4291363719
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 64118784
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/syslog"} 3490169
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/syslog"} 4232333
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/auth.log"} 469673
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/auth.log"} 661731
+
+Thu Dec 24 11:00:01 UTC 2026
+total 90120
+-rw-r----- 1 root adm 26480640 Dec 24 11:00 flood-test.log
+-rw-r----- 1 root adm 64106496 Dec 24 10:42 flood-test.log.1
+-rw-r----- 1 root adm   281298 Dec 24 09:59 flood-test.log.2.gz
+-rw-r----- 1 root adm   276184 Dec 24 09:16 flood-test.log.3.gz
+-rw-r----- 1 root adm   281235 Dec 24 08:34 flood-test.log.4.gz
+-rw-r----- 1 root adm   276352 Dec 24 07:51 flood-test.log.5.gz
+-rw-r----- 1 root adm   281220 Dec 24 07:08 flood-test.log.6.gz
+-rw-r----- 1 root adm   281269 Dec 24 06:25 flood-test.log.7.gz
+89M	/var/log/myapp
+44M	/var/log
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        77G  4.5G   73G   6% /
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 4381213575
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 25735168
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/syslog"} 3565185
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/syslog"} 4307349
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/auth.log"} 471571
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/auth.log"} 663629
+
+Thu Dec 24 12:00:01 UTC 2026
+total 114896
+-rw-r----- 1 root adm 51810304 Dec 24 12:00 flood-test.log
+-rw-r----- 1 root adm 64147456 Dec 24 11:25 flood-test.log.1
+-rw-r----- 1 root adm   281221 Dec 24 10:42 flood-test.log.2.gz
+-rw-r----- 1 root adm   281298 Dec 24 09:59 flood-test.log.3.gz
+-rw-r----- 1 root adm   276184 Dec 24 09:16 flood-test.log.4.gz
+-rw-r----- 1 root adm   281235 Dec 24 08:34 flood-test.log.5.gz
+-rw-r----- 1 root adm   276352 Dec 24 07:51 flood-test.log.6.gz
+-rw-r----- 1 root adm   281220 Dec 24 07:08 flood-test.log.7.gz
+113M	/var/log/myapp
+44M	/var/log
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        77G  4.5G   72G   6% /
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 4469953415
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 50327552
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/syslog"} 3637477
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/syslog"} 4379641
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/auth.log"} 473468
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/auth.log"} 665526
+
+Thu Dec 24 12:18:13 UTC 2026
+total 71060
+-rw-r----- 1 root adm  6938624 Dec 24 12:12 flood-test.log
+-rw-r----- 1 root adm 64131072 Dec 24 12:08 flood-test.log.1
+-rw-r----- 1 root adm   281252 Dec 24 11:25 flood-test.log.2.gz
+-rw-r----- 1 root adm   281221 Dec 24 10:42 flood-test.log.3.gz
+-rw-r----- 1 root adm   281298 Dec 24 09:59 flood-test.log.4.gz
+-rw-r----- 1 root adm   276184 Dec 24 09:16 flood-test.log.5.gz
+-rw-r----- 1 root adm   281235 Dec 24 08:34 flood-test.log.6.gz
+-rw-r----- 1 root adm   276352 Dec 24 07:51 flood-test.log.7.gz
+70M	/var/log/myapp
+44M	/var/log
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        77G  4.5G   73G   6% /
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 4490695559
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/myapp/flood-test.log"} 6938624
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/syslog"} 3659553
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/syslog"} 4401717
+log_file_growth_bytes_total{server="ip-172-26-14-171",file="/var/log/auth.log"} 474230
+log_file_size_bytes{server="ip-172-26-14-171",file="/var/log/auth.log"} 666288
+
