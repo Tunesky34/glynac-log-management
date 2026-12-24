@@ -1,0 +1,203 @@
+
+PLAY [Deploy log management] ***************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [localhost]
+
+TASK [log_management : Stop when log management is disabled] *******************
+skipping: [localhost]
+
+TASK [log_management : Install log management dependencies] ********************
+ok: [localhost]
+
+TASK [log_management : Create log management configuration directory] **********
+ok: [localhost]
+
+TASK [log_management : Create monitored log directory] *************************
+ok: [localhost]
+
+TASK [log_management : Deploy logrotate policy] ********************************
+ok: [localhost]
+
+TASK [log_management : Deploy logrotate systemd service] ***********************
+ok: [localhost]
+
+TASK [log_management : Deploy logrotate systemd timer] *************************
+ok: [localhost]
+
+TASK [log_management : Enable and start logrotate timer] ***********************
+ok: [localhost]
+
+TASK [log_management : Create monitoring directories] **************************
+ok: [localhost] => (item={'path': '/opt/glynac-log-management/scripts', 'mode': '0755'})
+ok: [localhost] => (item={'path': '/etc/log-growth-monitor', 'mode': '0750'})
+ok: [localhost] => (item={'path': '/var/lib/log-growth-monitor', 'mode': '0750'})
+ok: [localhost] => (item={'path': '/var/lib/prometheus/node-exporter', 'mode': '0755'})
+ok: [localhost] => (item={'path': '/var/log/log-growth-monitor', 'mode': '0750'})
+
+TASK [log_management : Install monitoring script] ******************************
+changed: [localhost]
+
+TASK [log_management : Deploy monitoring configuration] ************************
+changed: [localhost]
+
+TASK [log_management : Deploy monitoring service] ******************************
+ok: [localhost]
+
+TASK [log_management : Deploy monitoring timer] ********************************
+ok: [localhost]
+
+TASK [log_management : Enable and start monitoring timer] **********************
+ok: [localhost]
+
+TASK [log_management : Create journald configuration directory] ****************
+changed: [localhost]
+
+TASK [log_management : Deploy journald limits] *********************************
+changed: [localhost]
+
+TASK [log_management : Ensure journald is running] *****************************
+ok: [localhost]
+
+TASK [log_management : Check Docker daemon configuration exists] ***************
+ok: [localhost]
+
+TASK [log_management : Read existing Docker daemon configuration] **************
+ok: [localhost]
+
+TASK [log_management : Parse existing Docker configuration] ********************
+ok: [localhost]
+
+TASK [log_management : Validate existing Docker configuration structure] *******
+ok: [localhost] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+TASK [log_management : Merge Docker logging settings] **************************
+ok: [localhost]
+
+TASK [log_management : Create Docker configuration directory] ******************
+ok: [localhost]
+
+TASK [log_management : Deploy merged Docker logging configuration] *************
+ok: [localhost]
+
+TASK [log_management : Check whether promtool is installed] ********************
+ok: [localhost]
+
+TASK [log_management : Create Prometheus rules directory] **********************
+ok: [localhost]
+
+TASK [log_management : Deploy log growth alert rules] **************************
+changed: [localhost]
+
+RUNNING HANDLER [log_management : Restart log growth monitor timer] ************
+changed: [localhost]
+
+RUNNING HANDLER [log_management : Restart systemd-journald] ********************
+changed: [localhost]
+
+RUNNING HANDLER [log_management : Reload Prometheus] ***************************
+changed: [localhost]
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=30   changed=8    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+
+
+PLAY [Deploy log management] ***************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [localhost]
+
+TASK [log_management : Stop when log management is disabled] *******************
+skipping: [localhost]
+
+TASK [log_management : Install log management dependencies] ********************
+ok: [localhost]
+
+TASK [log_management : Create log management configuration directory] **********
+ok: [localhost]
+
+TASK [log_management : Create monitored log directory] *************************
+ok: [localhost]
+
+TASK [log_management : Deploy logrotate policy] ********************************
+ok: [localhost]
+
+TASK [log_management : Deploy logrotate systemd service] ***********************
+ok: [localhost]
+
+TASK [log_management : Deploy logrotate systemd timer] *************************
+ok: [localhost]
+
+TASK [log_management : Enable and start logrotate timer] ***********************
+ok: [localhost]
+
+TASK [log_management : Create monitoring directories] **************************
+ok: [localhost] => (item={'path': '/opt/glynac-log-management/scripts', 'mode': '0755'})
+ok: [localhost] => (item={'path': '/etc/log-growth-monitor', 'mode': '0750'})
+ok: [localhost] => (item={'path': '/var/lib/log-growth-monitor', 'mode': '0750'})
+ok: [localhost] => (item={'path': '/var/lib/prometheus/node-exporter', 'mode': '0755'})
+ok: [localhost] => (item={'path': '/var/log/log-growth-monitor', 'mode': '0750'})
+
+TASK [log_management : Install monitoring script] ******************************
+ok: [localhost]
+
+TASK [log_management : Deploy monitoring configuration] ************************
+ok: [localhost]
+
+TASK [log_management : Deploy monitoring service] ******************************
+ok: [localhost]
+
+TASK [log_management : Deploy monitoring timer] ********************************
+ok: [localhost]
+
+TASK [log_management : Enable and start monitoring timer] **********************
+ok: [localhost]
+
+TASK [log_management : Create journald configuration directory] ****************
+ok: [localhost]
+
+TASK [log_management : Deploy journald limits] *********************************
+ok: [localhost]
+
+TASK [log_management : Ensure journald is running] *****************************
+ok: [localhost]
+
+TASK [log_management : Check Docker daemon configuration exists] ***************
+ok: [localhost]
+
+TASK [log_management : Read existing Docker daemon configuration] **************
+ok: [localhost]
+
+TASK [log_management : Parse existing Docker configuration] ********************
+ok: [localhost]
+
+TASK [log_management : Validate existing Docker configuration structure] *******
+ok: [localhost] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+TASK [log_management : Merge Docker logging settings] **************************
+ok: [localhost]
+
+TASK [log_management : Create Docker configuration directory] ******************
+ok: [localhost]
+
+TASK [log_management : Deploy merged Docker logging configuration] *************
+ok: [localhost]
+
+TASK [log_management : Check whether promtool is installed] ********************
+ok: [localhost]
+
+TASK [log_management : Create Prometheus rules directory] **********************
+ok: [localhost]
+
+TASK [log_management : Deploy log growth alert rules] **************************
+ok: [localhost]
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=27   changed=0    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+
